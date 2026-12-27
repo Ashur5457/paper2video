@@ -31,6 +31,8 @@ def browser(html):
         page = b.new_page(viewport=dict(width=1920, height=1080))
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(html.as_uri())
+        if errors:  # a syntax error leaves no scenes at all; report the cause, not the symptom
+            raise SystemExit("scenes.js: " + errors[0])
         page.evaluate("ready()")
         yield page
         b.close()

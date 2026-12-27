@@ -4,12 +4,13 @@ import picture
 from job import say
 
 NUM = re.compile(r"(?<![A-Za-z\d.])\d+(?:\.\d+)?")
+POINTER = re.compile(r"(?:Figs?\.?|Tables?|Eqs?\.?|圖|(?<!代)表)\s*S?\d+|^\d+\. ")  # figure references and list numbers claim nothing
 ZH = {c: i for i, c in enumerate("零一二三四五六七八九")} | {"兩": 2, "两": 2, "〇": 0}
 ZH_UNIT = {"十": 10, "百": 100, "千": 1000, "萬": 10000, "万": 10000}
 
 
 def numbers(s):
-    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", POINTER.sub("", s))
     return {str(float(n)) for n in NUM.findall(s)}
 
 
@@ -109,6 +110,9 @@ def check_colours(job):
 def run(job, lang):
     bad, look = check_claims(job)
     drawn, layout = picture.audit(job, lang)
+    bare = [f"{sc['id']} line {n}" for sc in job.scenes for n, ln in enumerate(sc["lines"], 1) if not ln.get("claims")]
+    if bare:
+        look.append("lines without a source, fine only if they state no fact: " + ", ".join(bare))
     bad += check_colours(job) + check_words(job, lang, drawn) + layout
     for s in look:
         print("REVIEW", s)

@@ -15,8 +15,9 @@ Quote only as much as proves the point, and copy it from the text file, not from
 ## What the check looks at
 
 - Numbers in digits in captions, line by line, against that line's claims.
-- Numbers in every string drawn in a scene, against all claims of the scene. Axis ticks (`free: 1`) are exempt, so check those yourself.
-- Digits stuck to letters are names, not numbers: P2, O3, H2O.
+- Numbers in every string drawn in a scene, against all claims of the scene. Axis ticks (`free: 1`) are exempt, so check those yourself. Do not draw invented readings, such as a weight on a balance display; the check will stop them.
+- Digits stuck to letters are names, not numbers: P2, O3, H2O. Figure and table numbers and leading list numbers ("Fig. 2c", "圖 3", "1. ") are skipped too.
+- Lines without any claim are listed in one REVIEW line. That is fine for an introduction or your own advice; a line that states a fact needs a quote, also when it has no number.
 - In Chinese, whether the narration says the numbers the caption shows.
 - Text that collides, leaves the frame or is too small, and palette contrast.
 
