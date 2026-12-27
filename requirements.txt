@@ -1,0 +1,8 @@
+numpy
+pillow
+soundfile
+pypdfium2
+playwright
+imageio-ffmpeg
+sherpa-onnx
+qwen-tts

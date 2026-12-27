@@ -1,0 +1,649 @@
+A high-throughput comparative study of doped O3 and P2 cathode 
+materials for sodium-ion batteries
+Marzieh Abdolhosseini a
+, Leyth Saglio a
+, Shipeng Jia a
+, Yixuan Li a
+, Valentin Saibi b
+, 
+Violetta Arszelewska b
+, Pierre-Etienne Cabelguen b
+, Eric McCalla a,*
+a Department of Chemistry, McGill University, Montreal, H3A 0B8, QC, Canada b Umicore, 31 rue du marais, Brussels, BE-1000, Belgium
+ARTICLE INFO
+Keywords:
+Na-ion batteries
+Air stable materials
+High energy cathodes
+O3/P2 layered oxides
+High-throughput experiments
+ABSTRACT
+Transition metal layered oxide materials are promising candidates for sodium-ion battery cathodes. Among 
+these, the O3 and P2 phases are the most extensively studied. While O3-phase materials are generally considered 
+to exhibit higher capacities in full cells due to their higher sodium content, they suffer from multiple phase 
+transitions and poor air stability. In contrast, P2-phase materials are more air-stable. Doping has shown to be 
+beneficial to enhance both the electrochemical performance and stability of these materials. In this study we aim 
+to determine whether doping can mitigate the inherent weaknesses of each phase and potentially enable one 
+phase to outperform the other in both electrochemical properties and stability. This study addresses the lack of 
+comprehensive comparative analyses between doped O3 and P2 phases. For a fair comparison, we doped 56 
+different elements (M) into optimal P2 (Na0.67Mn0.6Fe0.19Ni0.16M0.05O2) and O3 (NaNi1/3Fe0.28Mn1/3M0.05O2) 
+materials. The P2 materials systematically outperform the O3 materials in terms of air stability; and doping 
+exacerbates the contrast where some doped P2 materials (e.g. Li and Ca) show strong air stability while all O3 
+materials show extreme degradation in the XRD patterns. In terms of electrochemical performance, we find that 
+cycling between 2.0 and 4.0 V favours O3 materials, but maximal capacities are in fact obtained for P2 materials 
+cycled between 2.0 and 4.3 V, a voltage range that results in detrimental phase transitions in O3 materials, again 
+attributed to the increased stability in the P2 materials. We estimate that in full cells, the best P2 materials will 
+yield about 130 mAh/g while the best O3 should yield a comparable 140 mAh/g. This study demonstrates that 
+with careful tuning, either phase holds high promise, but the inherent air stability of the P2 phases is likely to 
+ease the path to commercialization.
+1. Introduction
+Sodium-ion batteries (SIBs) are gaining significant attention as one of 
+the most promising alternatives to lithium-ion batteries (LIBs). With a 
+similar working mechanism to LIBs and the added advantage of abun￾dant and cost-effective precursors, SIBs hold great potential for enabling 
+grid-scale energy storage applications [1,2]. Among the components of 
+sodium-ion batteries, cathode materials need further development due 
+to their substantial impact on electrochemical performance and cost [3]. 
+Various types of cathode materials have been explored for SIBs, 
+including polyanionic compounds [4], Prussian blue analogs [5,6], 
+organic materials [7], and layered transition metal oxides, represented 
+as NaxMO2 (where M denotes one or a mixture of transition metals) 
+[8,9]. Among these, layered transition metal oxides stand out as the 
+most attractive for high energy applications. These materials also 
+feature highly adjustable and tunable compositions, enabling the cus￾tomization of critical properties such as energy density, structural sta￾bility, cost, and environmental impact [10,11].
+Sodium layered transition metal oxides are primarily classified into 
+two groups: P-type and O-type layered oxides, where “P” and “O” 
+indicate sodium ion occupation in prismatic (P) and octahedral (O) sites, 
+respectively. These types are further subdivided into structural poly￾morphs, including P2-, P3-, O2-, and O3-types, with the numbers rep￾resenting the repeating units in the layer stacking structure [12]. When 
+x ≤ 0.7, NaxMO2 often forms a P2 phase, while for x between 0.8 and 1, 
+it predominantly adopts an O3 phase [13]. Despite the excellent prop￾erties of layered transition metal oxides, both P2-type and O3-type 
+materials face significant challenges that hinder their practical 
+* Corresponding author.
+E-mail address: eric.mccalla@mcgill.ca (E. McCalla). 
+Contents lists available at ScienceDirect
+Chemical Engineering Journal
+journal homepage: www.elsevier.com/locate/cej
+https://doi.org/10.1016/j.cej.2025.171287
+Received 9 September 2025; Received in revised form 14 November 2025; Accepted 25 November 2025 
+Chemical Engineering Journal 526 (2025) 171287
+Available online 26 November 2025
+1385-8947/© 2025 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/).applications. Compared to sodium-deficient P2-type cathodes, O3-type 
+materials have a higher initial sodium content, and this has long been 
+assumed to enable them to release more sodium ions (we will revisit this 
+assumption herein as we find that stability in P2 materials permits a 
+higher upper cutoff voltage such that in fact a comparable amount of 
+sodium can be released by the two materials). Furthermore, O3-type 
+materials face three inherent disadvantages: sluggish Na+ diffusion ki￾netics, irreversible phase transformations at high voltage, and poor air 
+stability [2]. The activation energy barrier for Na+ transport in the O3 
+phase is higher than that of the P2 phase due to differences in the 
+migration paths. As a result, O3-type materials exhibit a lower diffusion 
+coefficient and inferior structural and cycling stability [14,15]. Lastly, 
+O3-type materials are prone to sodium ion leaching when exposed to air, 
+leading to the formation of sodium residues such as NaOH and Na₂CO₃ at 
+the surface of particles. Over time, as more sodium is extracted, the 
+sodium layer spacing increases, allowing H₂O and CO₂ to embed into the 
+structure. This triggers phase transitions from the O3 phase to sodium￾deficient P3 structures, degrading the material’s chemical properties 
+and further limiting its practical use [16].
+By contrast, in P2 materials, the initial sodium content is lower than 
+that of O3 materials, resulting in a reduced initial charge capacity up to 
+4.0 V. In a half-cell configuration with a sodium metal anode, extra 
+sodium is transferred from the anode during discharge below 2.0 V and 
+occupies vacancies within the structure. This process leads to a first￾cycle coulombic efficiency exceeding 100 % and requires sacrificial 
+sodium in the cell to achieve the full electrochemical performance of P2 
+materials. However, we have recently demonstrated that little/no 
+sacrificial sodium is needed for P2 materials cycled between 2 and 4.3 V 
+and that P2 stays stable over this larger cycling window [17]. Further￾more, compared to O3 materials, P2 materials have larger Na layer 
+spacing, which enhances the transport rate of Na+ and helps maintain 
+the integrity of the layered structure. This leads to improved rate per￾formance, cycling stability, and air stability. P2 materials exhibit better 
+air stability compared to O3 materials, but their sensitivity to moisture 
+remains a challenge for long-term storage and practical applications 
+[16].
+Our lab has developed high-throughput experimental methods to 
+screen the benefit of many dopants at once and have used this exten￾sively to develop new anode, cathode and solid electrolytes [18,19]. In 
+this study, we applied these methods to independently optimize both P2 
+and O3 materials. Our aim is to compare both the electrochemical per￾formance and stability of doped P2 and O3 compositions. For a fair 
+comparison, we chose a P2 composition and an O3 composition that 
+both include same transition metals including Ni, Fe and Mn as general 
+compositions and then substituted 5 % of Fe by different dopants. 
+Recognizing that some limitations of these materials can be alleviated 
+carefully selecting the voltage ranges, we conducted cycling experi￾ments within two voltage windows: 2.0–4.3 V which is ideal for P2 
+materials and 2.0–4.0 V which is ideal for O3 materials. The undoped O3 
+material chosen for this study was the well-established NaNi1/3Fe1/ 
+3Mn1/3O2, while the P2 material was Na0.67Mn0.6Fe0.24Ni0.16O2, which 
+we found was the optimal P2 composition in our previous research [17]. 
+We recognize that other choices for undoped P2 and O3 may impact 
+some aspect of the results, but given that the selected compositions are 
+both well supported in the literature, we feel these choices are well 
+justified and serve as a good indication of the state-of-the-art for both 
+classes of cathodes.
+2. Experimental section
+2.1. Material preparation
+All materials were prepared using a high-throughput sol-gel method, 
+as detailed in ref. [20]. For P2 materials with the general composition of 
+Na0.67Mn0.6Fe0.19Ni0.16M0.05O2 (where M represents the dopant), pre￾cursor solutions including NaNO₃, Mn(NO₃)₂, Fe(NO₃)₃, and Ni(NO₃)₂ 
+were prepared. These solutions were dispensed into an 8 × 8 well plate 
+in the molar ratio 0.67:0.60:0.19:0.16 according to the stoichiometry. 
+Aqueous solutions (0.3 M) of the various dopants listed in Table S1 were 
+then added to the precursor solutions in a ratio of 0.05:0.95 with respect 
+to the total metal cations. Citric acid (3 M) was subsequently added in an 
+equimolar ratio to the total metal cations as a chelating agent to stabilize 
+the oxidation states of the transition-metal ions. The mixtures were 
+heated at 65 ◦C for 2 days to produce homogeneous precursor gels, 
+which were then crushed into powder and placed on an alumina plate. 
+To prevent cross-contamination during the calcination step, an 8 × 8 
+aluminum smokestack was positioned over the samples to create indi￾vidual combustion chambers as described elsewhere [21]. The samples 
+were initially calcinated at 400 ◦C for 2 h at a heating rate of 2 ◦C/min to 
+decompose the nitrates and citric acid. The smokestack was subse￾quently removed prior to high temperature sintering. For the P2 sam￾ples, sintering occurred at 850 ◦C for 12 h at a rate of 5 ◦C/min in a box 
+furnace under air, conditions we have shown to be highly effective for 
+P2 materials on the combinatorial scale [20]. The cooling process to 
+room temperature was conducted at the same rate. In total, eight 
+undoped and 56 doped P2 samples (5 % dopant concentration) were 
+synthesized using this procedure.
+For the O3 materials, only the sintering conditions differ to the 
+above. Specifically, sodium loss is extreme in these materials and cannot 
+be mitigated at 850 ◦C in air. We therefore tested various sintering 
+temperatures (800 ◦C, 850 ◦C, and 900 ◦C), durations (12 h, 8 h, and 3 
+h), and sodium-to-transition metal cations ratios (1.0, 1.1, 1.2, 1.3, 1.4, 
+and 1.5). XRD and ICP measurements were performed after each syn￾thesis to verify the phase purity and exact stoichiometry of the prepared 
+samples. As will be shown in the Results section, a sodium to total 
+transition metal cations ratio of 1.2:1 with sintering at 800 ◦C for 3 h at a 
+heating rate of 5 ◦C/min under an oxygen atmosphere gave the pure O3 
+material with the target stoichiometry. Based on ICP-OES measure￾ments, the chemical composition of the undoped material under this 
+condition is Na0.97Mn0.38Ni0.32Fe0.33O2 assuming no vacancies. This 
+confirms that the excess Na was all lost during the synthesis of the O3 
+materials. These conditions were therefore used to prepare a full set of 
+doped O3 materials with the general composition NaNi1/3Fe0.28Mn1/ 
+3M0.05O2 (where M is the dopant). As per the P2 materials, eight 
+undoped and 56 doped O3 samples (5 % dopant concentration) were 
+synthesized using this procedure.
+2.2. Accelerated aging
+To assess the air stability of doped P2 and O3 materials, an accel￾erated aging experiment was conducted. All samples (56 doped P2 
+materials and 56 doped O3 materials) were placed in a sealed plastic 
+container for 10 days. The relative humidity inside the container was 
+maintained at 96 ± 1 %, using a saturated K₂SO₄ solution as the vapor 
+source. The temperature was controlled at 23 ± 1 ◦C throughout the 
+experiment. After 10 days, powder X-ray diffraction (XRD) analysis was 
+performed on all samples to evaluate structural changes caused by 
+exposure to high humidity levels.
+2.3. Recovery treatment
+To determine whether the phase degradation was reversible, a re￾covery treatment was performed on all aged samples. Doped P2 mate￾rials were heated at 200 ◦C for 2 h at a rate of 5 ◦C/min in a box furnace 
+under ambient air. Doped O3 samples underwent the same heating 
+protocol but recovery was ineffective, the aged materials were too 
+degraded. Following the recovery treatment, XRD patterns were 
+collected for all recovered P2 samples to assess the structural 
+restoration.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+22.4. X-ray diffraction
+Powder X-ray diffraction (XRD) in high-throughput mode (~10.5 h 
+for 64 samples) was used to characterize the synthesized materials. The 
+XRD patterns were collected using a Panalytical Empyrean diffractom￾eter equipped with a Mo source (60 kV, 40 mA) and a GalaPIX area 
+detector in transmission mode. For the O3 materials, a custom-made 
+high-throughput air-sensitive holder was employed to prevent degra￾dation of materials during the scans time. Samples were loaded into the 
+holder under an Ar atmosphere inside a glovebox. In contrast, the XRD 
+patterns for P2 materials were collected directly in air.
+For ex-situ XRD measurement, a few compositions were selected 
+from doped P2 set and a few compositions from doped O3 set along with 
+undoped P2 and O3 samples. All selected samples were from single 
+phase compositions. Then samples were charged up to 4.3 V in a 
+combinatorial cell. The cell later was opened in an argon-filled glovebox 
+and samples were loaded on to the air-sensitive holder, to prevent any 
+reaction with air.
+In total, 448 XRD patterns were recorded for this study, including 
+128 spectra for pristine doped P2 and pristine doped O3, 128 spectra for 
+aged doped P2 and aged doped O3 and 128 spectra of doped P2 and 
+doped O3 after recovery treatment post accelerated aging and 64 spectra 
+of charged samples. All scans were carried out within the 4–30◦ scat￾tering angle range using Mo Kα radiation (λ = 0.70926 Å for Kα1), which 
+approximately corresponds to a 10–70◦ angle range for Cu radiation. To 
+facilitate comparison with literature, the Mo Kα₂ peaks were removed, 
+and the angles were converted to the equivalent Cu Kα₁ (λ = 1.54051 Å) 
+angles, as described in ref. 21. The XRD patterns were analyzed and 
+refined using Panalytical’s HighScore Plus software, and multi-phase 
+Rietveld refinement was applied to all datasets. Our past work, 
+including P2 cathode studies, shows excellent reproducibility in the XRD 
+patterns both within a batch and batch-to-batch [21].
+2.5. Electrochemistry
+In this study, electrochemical tests were conducted using combina￾torial cells, which allow the simultaneous cycling of 64 cathode mate￾rials. The design and operational principles of these cells are detailed in 
+the referenced literature [20–22]. Briefly, the system incorporates 64 
+independent channels within a printed circuit board (PCB, Optima 
+Tech). Each channel consists of a nickel substrate covered with 
+aluminum foil, serving as a base for the cathode materials. The cathode 
+electrodes, each containing 2 mg of active material mixed with 20 wt% 
+carbon black, were prepared by drop-casting the above mixture with the 
+binder, a mixture of N-methyl-2-pyrrolidone (NMP) and polyvinylidene 
+fluoride (PVDF), onto the aluminum covered pads. The PCB was then 
+kept at 50 ◦C overnight to ensure NMP evaporation, resulting in a uni￾form active material loading of 20 mg cm− 2
+. Then, the combinatorial 
+Fig. 1. The periodic table illustrating the relative phase compositions of the (a) P2-doped samples and (c) O3-doped samples. The phase ratios are determined using 
+quantitative Rietveld refinement. (b) Representative XRD patterns for various P2-doped samples: Na₀.₆₇Mn₀.₆Fe₀.₁₉Ni₀.₁₆M₀.₀₅O₂ (M: dopant), all exhibiting the pure P2 
+phase; and (d) representative XRD patterns for different O3-doped samples: NaNi₁/₃Fe₀.₂₈Mn₁/₃M₀.₀₅O₂ (M: dopant), all exhibiting the pure O3 phase.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+3cells were assembled in an argon-filled glovebox. A 1 M sodium 
+perchlorate solution in propylene carbonate (PC) with 2 wt% fluoro￾ethylene carbonate (FEC) was used as the electrolyte, while sodium 
+metal foil and GF/D glass microfiber prefilters used as the anode and 
+separator, respectively. Electrochemical properties were evaluated 
+using cyclic voltammetry (CV) within two voltage ranges: 2.0–4.3 V vs. 
+Na/Na+ and 2.0–4.0 V vs. Na/Na+, at a scan rate of 0.1 V/h. Voltages 
+above 4.3 V vs. Na/Na+ are avoided in the current study as all current 
+electrolyte formulations are unstable under such aggressive conditions. 
+These measurements were performed using a custom-built high￾throughput electrochemical testing system described in ref. [23]. The 
+CV curves were processed into voltage profiles by integrating the current 
+(Idt), illustrating capacity as a function of voltage. From the processed 
+data, key metrics such as capacity, average voltage, overpotential, and 
+capacity retention (after 10 cycles) were extracted for all doped P2, 
+doped O3, and undoped samples.
+To assess the electrochemistry of a representative aged P2 sample, 
+two Swagelok cells were assembled in an argon-filled glovebox: one 
+containing the aged sample and one containing the recovered sample. 
+Na foil and GF/D glass microfiber prefilters were used as the anode and 
+separator, respectively. The electrolyte was the same as that used in the 
+combinatorial cells. The cathodes were composed of 2 mg of active 
+material and approximately 20 wt% carbon black. Cyclic voltammetry 
+(CV) was performed on the Swagelok cells at a scan rate of 0.1 V/h 
+within a voltage range of 2.0–4.3 V vs. Na/Na+.
+3. Results
+3.1. Structure analysis
+Fig. 1 illustrates representative XRD patterns for single-phase P2 
+(Fig. 1b) and O3 (Fig. 1d) structures, along with fits obtained from 
+automated phase identification and Rietveld refinement. A total of 19 
+elements were identified as fully incorporable into the P2 structure 
+(Na0.67Mn0.6Fe0.19Ni0.16M0.05O2), while 30 dopants were found to 
+integrate into the O3 structure (NaNi1/3Fe0.28Mn1/3M0.05O2). Fig. 1a and 
+c list these elements for the P2 and O3 structures, respectively, with 
+quantitative phase composition analyses derived from Rietveld refine￾ment results. For certain doped O3 materials, including Ru, Ta, W, Au, 
+Tb, Ho, and Lu, a minor fraction of an unidentified phase was observed, 
+Fig. 2. Investigation of air stability for P2 samples. (a) Representative XRD patterns for the Co-doped sample under different aging conditions: pristine, extreme 
+moisture (RH > 97 %), and after recovery treatment. (b) Representative XRD patterns for the Rb-doped sample under different aging conditions: pristine, extreme 
+moisture (RH > 97 %), and after recovery treatment. (c) P2% retention determined through quantitative Rietveld refinement for aged P2 samples. (d) Lattice pa￾rameters for single phase samples (P2) under different aging conditions: pristine, extreme moisture (RH > 97 %), and after recovery treatment. Recovery was 
+performed at 200 ◦C for 2 h under ambient atmosphere for all doped P2 samples. (e) The crystallite size extracted using the Scherrer equation after correcting for 
+machine broadening of the XRD patterns.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+4and is shown by * in Fig. 1c. It is important to recognize that it is quite 
+possible, if fact likely, that some of the dopants were still integrated in 
+the target phases even for sample that showed multiphase results, and 
+this results in shifts in lattice parameters (all lattice parameters are in the 
+dataset submitted as supporting information). In such cases, particularly 
+if the electrochemistry is promising, it is useful to follow-up on such 
+dopants at lower doping levels. We have demonstrated this highly 
+effectively in the context of Nb-based anodes [24]. This work therefore 
+serves as a useful map of future materials of interest.
+The lattice parameters (a and c) of the single-phase P2 materials, 
+summarized in Fig. 2d, highlight the effects of doping by demonstrating 
+the structural alterations of the layered materials. The undoped P2 
+composition, identified as the optimal composition from our previous 
+phase diagram study, is placed within the solid-phase solution region 
+and this facilitates the synthesis of single-phase materials. Notably, new 
+compositions were achieved through the incorporation of some dopants 
+such as Se, Ir, and Ge. A similar trend of both increasing and decreasing 
+both lattice parameters with various dopants is also seen for the O3 
+materials (Fig. 3b,c).
+3.2. Air/moisture stability
+To evaluate air stability, an accelerated aging experiment was con￾ducted on all samples, as described in the Experimental section. X-ray 
+diffraction (XRD) measurements were performed post-aging to assess 
+the extent of degradation over time. For P2-phase materials, the air 
+stability was quantified using Rietveld refinement. For the 19 samples 
+that were single-phase (100 % P2) in the pristine state, the fraction of the 
+pristine P2 phase remaining after aging was calculated by dividing the 
+refined P2 content of the aged sample by that of the fresh sample, 
+providing a numerical measure of structural retention. The results show 
+that dopants can significantly influence the air stability of P2 materials. 
+Li-, Ca-, Cu-, Rb-, Pb-, and Ni-doped samples retained 100 % of the P2 
+phase, comparable to the pristine material, after 10 days of exposure to 
+97 % relative humidity. Among single-phase P2-doped materials, Al￾doped sample resulted in the lowest phase retention (50.3 %). The 
+phase retention percentages for all other initially single-phase P2-doped 
+materials are summarized in Fig. 2c. To evaluate the reversibility of 
+degradation, a recovery treatment was performed on all samples, as 
+described in the Experimental section. Interestingly, all initially single￾phase P2 samples reverted to 100 % P2 phase after the recovery treat￾ment. The XRD patterns of pristine, aged, and recovered Co-doped and 
+Rb-doped samples are shown in Fig. 2a and b, representing examples of 
+100 % phase retention after accelerated aging and recovery treatment 
+respectively. These results suggest that phase degradation in P2 mate￾rials is largely reversible. However, while all initially single-phase P2 
+materials returned to a pure P2 phase after recovery treatment, the 
+lattice parameters a and c did not match those of the pristine materials 
+(Fig. 2d). To further evaluate the effects of aging and recovery on 
+morphological properties of P2 samples, the crystallite size of pristine, 
+aged, and recovered samples was calculated using the Scherrer equation 
+after correcting for instrumental broadening. The results are summa￾rized in Fig. 2e. The crystallite size systematically decreased in the aged 
+samples and decreased further in the recovered samples. This demon￾strates that while doping certainly helps with air stability, there are 
+structural and morphological changes that occur under our aggressive 
+accelerated aging tests that are not fully reversible.
+For a fair comparison, both the doped P2 materials and doped O3 
+materials were kept under the same conditions in a single container. 
+Unlike the P2 materials, none of the O3 materials retained their 100 % 
+O3 phase after accelerated aging. The O3 materials predominantly 
+exhibited Na₂CO₃ and hydrate phases after aging. Additionally, the 
+Fig. 3. Investigation of air stability for O3 samples. (a) Representative XRD patterns of pristine and aged samples (RH > 97 %). (b) a lattice parameter for single 
+phase doped O3 materials where UD stands for undoped material. (c) c lattice parameter for single phase doped O3 materials where UD stands for undoped material.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+5peaks became broader and shifted to lower angles. Quantification of the 
+fraction of the pristine phase remaining was not possible because we 
+could not identify some peaks, and the overall counts were too low. 
+However, as shown in Fig. 3a, certain dopants such as Y, Rb, Ag, and Pt 
+exhibited less degradation compared to others. Fig. S1 further illustrates 
+the changes in the XRD patterns of some O3 materials after accelerated 
+aging. In some samples, significant humidity absorption caused them to 
+appear as though they were soaked in water.
+It is important to recognize that our materials have widely varying 
+morphology. This is illustrated in the Scherrer lengths (crystallite sizes) 
+extracted from the XRD patterns. As shown in the dataset and Fig. 2e for 
+the P2 materials, the P2 materials have crystallite sizes in the range of 
+80–100 nm while the O3 have smaller particles of about 20–40 nm. 
+Surface area is inversely proportional to these sizes so that corresponds 
+to a 2–5 times larger surface area in the O3 materials. Given the very 
+extreme level of degradation seen in the O3 materials, we do not believe 
+this is all attributable to the size of the particles, there is no reason to 
+think that a P2 material that showed 100 % phase retention would be 
+fully degraded in smaller particles. However, the size certainly plays a 
+role in the P2 materials showing an improved stability. In future work, 
+we are investigating milder aging conditions at different humidity levels 
+and durations. This will allow us to systematically evaluate the air and 
+structural stability of O3 materials and better compare the effects of 
+different dopants under conditions relevant for practical applications. In 
+addition to doping, other strategies are reported in the literature to 
+further improve air stability of O3 materials include co-doping, surface 
+coating, and conversion of surface residual alkali [16,25]. For instance, 
+Patat et al. introduced a Cu/Ca co-doped O3 NaMn0.33Fe0.33Ni0.21￾Cu0.08Ca0.04O2 material, which exhibited significantly reduced surface 
+Na residues as measured by chemical titration. The residual Na content 
+was only 2.2 at.% compared to 10.2 at.% in the undoped counterpart, 
+reflecting improved air stability [26]. Lamb et al. applied a phosphate 
+coating, 1 % (NaPO3)n, on O3-type NaNi0.3Fe0.4Mn0.3O2. The coated 
+sample showed a capacity loss of only 30 mAh/g after 9 days in humid 
+air, compared to 80 mAh/g for the uncoated sample, demonstrating the 
+effectiveness of coating in enhancing air stability [27]. Kong et al. 
+proposed a universal interfacial reconstruction strategy in O3 NaNi0.4￾Fe0.2Mn0.4O2, converting residual alkali on the surface into a stable 
+tunnel-phase Na0.44MnO2 layer. This approach not only enhances air 
+stability but also improves Na+ transport and stabilizes anionic redox 
+[28].
+3.3. Electrochemical analysis
+Figs. 4 and 5 show the voltage profiles of doped P2 and doped O3 
+samples between 2.0 V and 4.3 V, respectively. The corresponding cyclic 
+voltammograms are presented in Figs. S2 and S3. As can be seen in the 
+dataset, the standard deviation for discharge capacity is 7–9 % in the 
+repeat undoped materials and is consistent batch-to-batch. By contrast 
+the deviation in voltages is quite a bit lower (closer to 1 %). Overall, the 
+doped O3 materials exhibit higher overpotential and greater irreversible 
+capacity in this voltage range compared to the doped P2 materials. This 
+Fig. 4. The voltage curves of the first 1.5 cycles of doped P2 samples in the combinatorial cell, cycled between 2.0 V and 4.3 V. Single phase samples are highlighted 
+in yellow.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+6behavior can be attributed to the irreversible phase transition that oc￾curs at voltages above 4.0 V. The first discharge capacities and the 10th￾cycle discharge capacity retentions for both sets of materials are shown 
+in Fig. 6a. The first discharge capacity of the doped P2 materials is 
+consistently higher than that of the doped O3 materials, except for the 
+Nb-, V-, and Si-doped samples, which show almost identical capacities. 
+Moreover, in the 2.0 V–4.3 V voltage range, the capacity retention of the 
+doped P2 materials is slightly higher than that of the doped O3 mate￾rials. However, for the Mo-doped samples, the O3 phase exhibits a ca￾pacity of 135 mAhg− 1
+, whereas the P2 phase shows zero capacity under 
+the same conditions. Fig. 6b displays the average voltages for both sets 
+of samples, along with the negative capacity for the doped P2 materials 
+and the irreversible capacity for the doped O3 materials. Overall, the 
+average voltage is higher for the doped P2 materials compared to the 
+doped O3 materials. As predicted from the voltage curves, the irre￾versible capacity values of doped O3 materials are relatively high 
+compared to the results for the smaller voltage range (2.0 V–4.0 V, 
+Fig. 7). In contrast, the negative capacity, which is associated with the 
+amount of sacrificial sodium required in a full cell, is significantly higher 
+for the doped P2 materials in the smaller voltage range. These results 
+indicate that P2 materials outperform O3 materials in this voltage range.
+The voltage curves and cyclic voltammograms for both doped sets 
+between 2.0 V and 4.0 V are shown in Figs. S4 to S7. Overall, O3 ma￾terials perform better than both the doped P2 materials in this voltage 
+window and the doped O3 materials in the larger voltage range. As 
+shown in Fig. 7, the irreversible capacity is much lower between 2.0 V 
+and 4.0 V, with the Ca-doped sample exhibiting the minimum irre￾versibility. Fig. 7a summarizes the first discharge capacities and the 
+10th-cycle discharge capacity retentions for both doped sets in the 2.0 
+V–4.0 V range. The discharge capacity of the doped P2 materials is lower 
+than in the smaller voltage range, while the doped O3 materials show 
+overall higher capacities in this voltage range. Fig. 7b presents the 
+average voltage for both doped sets, along with the irreversible capacity 
+and negative capacity for the doped O3 and doped P2 sets, respectively. 
+In this voltage range, the average voltage of the doped O3 materials is 
+higher than that of the doped P2 materials. While narrowing the voltage 
+range reduces the irreversible capacity of the doped O3 materials, it 
+significantly increases the negative capacity of the doped P2 materials. 
+These results indicate that O3 materials outperform P2 materials in this 
+voltage range.
+4. Discussion
+Clearly, the optimal window to cycle P2 materials is 2.0–4.3 V. 
+Under these conditions, the best P2 materials give a discharge capacity 
+of 175 mAh/g. However, some of this capacity requires sacrificial so￾dium in a full-cell design (we refer to this as negative capacity here). In 
+order to estimate the reversible capacity of a full cell with current state￾Fig. 5. The voltage curves of the first 1.5 cycles of doped O3 samples in the combinatorial cell, cycled between 2.0 V and 4.3 V. Single phase samples are highlighted 
+in green.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+7of-the-art hard carbon anode (nonpre-sodiated, with 90 % reversibility), 
+we calculate the charge capacity of our P2 materials (Fig. S10) and es￾timate the reversible capacity in a full cell to be 90 % of this (i.e. the P2 
+cathodes showed a higher reversibility than the hard carbon and thus 
+the cell’s irreversible capacity will be limited by the anode and this is 
+certainly fully supported by our half cell data). The results show a 
+maximum of about 130 mAh/g (90 % of 145 mAh/g in Fig. S10 for Li￾doped) reversible capacity in a full cell with hard carbon. For O3 ma￾terials, the 2.0–4.0 V window is clearly optimal, and here the full cell 
+capacity can be estimated in the same way. For the Cr-doped materials 
+this yields 141 mAh/g, but all others result in 130 mAh/g or less. We 
+therefore conclude that under optimal cycling conditions, the best P2 
+and O3 materials can be expected to give comparable capacities in the 
+first cycle. The capacity retention is slightly better in the best P2 ma￾terial (85 % for Li-doped) that that of the best O3 (77 % for Cr-doped O3 
+in 2.0–4.0 V). As a result, future work will need to focus on both surface 
+coatings and electrolyte formulation optimization in order to maximize 
+the capacity retention for both of these promising materials.
+To determine design principles to guide dopant selection, Fig. S11 
+shows 15 scatter plots exploring relationships between various dopant 
+Fig. 6. Electrochemical properties of the 56 doped P2 and 56 doped O3 samples measured between 2.0 V and 4.3 V, extracted from the combinatorial cell. (a) 
+Specific capacities on the first discharge for P2 (yellow) and O3 (green). The 10-cycle retention is calculated and plotted in orange for P2 and dark green for O3 on the 
+secondary y-axis. (b) The difference between the first charge and discharge capacities, normalized by the first discharge capacity, for P2 (yellow) and O3 (green). The 
+average voltage of the first discharge for P2 (orange) and O3 (dark green) is plotted on the secondary y-axis (yellow).
+Fig. 7. Electrochemical properties of the 56 doped P2 and 56 doped O3 samples measured between 2.0 V and 4.0 V, extracted from the combinatorial cell. (a) 
+Specific capacities on the first discharge for P2 (yellow) and O3 (green). The 10-cycle retention is calculated and plotted in orange for P2 and dark green for O3 on the 
+secondary y-axis. (b) The difference between the first charge and discharge capacities, normalized by the first discharge capacity, for P2 (yellow) and O3 (green). The 
+average voltage of the first discharge for P2 (orange) and O3 (dark green) is plotted on the secondary y-axis (yellow).
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+8properties (ionic radius, electronegativity, crystallite size and lattice 
+parameters) and our target material properties (discharge capacity and 
+phase retention during aging for P2 materials). For P2 materials, we find 
+that maximal discharge capacities are obtained for moderate crystallite 
+size, small ionic radius and high electronegativity (though high capac￾ities are achieved for a wide range of electronegativity). The ionic radius 
+is particularly important, though by no means sufficient to ensure high 
+capacities (we have seen this repeatedly in doping studies: a myriad of 
+properties interact to yield good performance). For O3 materials, a 
+relatively small ionic radius is also obtained for the highest capacity 
+material. Here, a moderate electronegativity was obtained for the 
+highest capacity material. For phase retention during aging of P2 ma￾terials (a proxy for air stability) we find wide ranges of crystallite size, 
+ionic radius and electronegativity that all yield 100 % retention. In fact, 
+the material with the largest crystallite size shows about 75 % retention 
+while the smallest shows 100 % retention. The key feature seems to be to 
+have a small c lattice parameter where all 100 % stable materials have a 
+lattice parameter below 11.08 Å. This yields a clear design principle to 
+minimize the c lattice parameter which is logical given that the degra￾dation mechanism in P2 materials is primarily water intercalation into 
+the Na layers such that shrinking this space leads to improved stability. 
+It is also a design principle that can be easily achieved via computational 
+studies.
+Ex-situ XRD patterns were taken after charging to 4.3 V as shown in 
+Fig. S8. The Li-doped P2 material shows only P2 peaks in the charged 
+state with the only real change being a shift in peak positions due to the 
+desodiation. Similarly, Ti and Mn-doped samples show primarily P2 
+phases but also show small impurities with the main peak being at about 
+12◦. This peak is then much larger in the Ca and undoped materials. This 
+has been seen in previous work where it was attributed to the hydrate 
+phase [29,30]. However, it is very difficult to rationalize such extreme 
+hydrate formation during electrochemical cycling and it is particularly 
+odd that the Ca-doped material showed high air stability while also 
+yielding a large contaminant peak. Nonetheless, it is clear that the 
+dopant that gives the best electrochemistry (at least in our full cell es￾timate above) also maintains the P2 structure even at 4.3 V. In the O3 
+materials, as in the air stability tests, we see much more aggressive 
+transformations. In all samples, we see signs of conversion to P3 (as seen 
+in the shift of the first peak to lower angles [31]), but we also see other 
+peaks appearing showing more aggressive structural changes. This again 
+reflects structural instability with O3 materials undergoing a phase 
+transition above 4.0 V. It is also interesting to note that the Li-doped O3 
+sample is the one that shows the least number of secondary peaks again 
+highlighting improved structural stability when Li is added, even in the 
+O3 phase. This also highlights the fact that future work is needed to 
+study the impact of dopants in the O3 phase at less aggressive aging 
+conditions where contrast between dopants can be seen.
+Finally, recovery has been proposed as a valuable way to heal the P2 
+materials after aging. To test this, we performed cycling of aged and 
+recovered Ca-doped materials in Swagelok cells as shown in Fig. S9. The 
+aging was performed under the aggressive conditions used throughout 
+this study such that maximal structural damage can be expected 
+including crystallite size reduction and slight irreversible lattice 
+parameter changes. Nonetheless, after recovery, the discharge capacity 
+was about 100 mAh/g (up from about 70 mAh/g in the aged material) 
+which represents good progress towards the initial capacity of 123 mAh/ 
+g. It is expected that aging under more realistic conditions would show 
+strong performance in the materials whose air stability is improved by 
+doping.
+5. Conclusions
+The systematic screening of doped P2 and O3 materials with 56 
+different dopants was performed. In both cases, previously optimized 
+compositions are used as the undoped. Both structures accommodate a 
+wide variety of dopants, with the O3 showing a greater flexibility (30 vs. 
+19 single-phase products). The XRD results also clearly demonstrate that 
+P2 materials are far superior to O3 in terms of air stability. Under the 
+harsh conditions needed to show any degradation in the P2 materials, 
+the O3 materials are completely degraded, irreversibly so. While the P2 
+materials show only minor deterioration in some of the doped samples 
+with much of this being reversed during recovery at 200 ◦C. The elec￾trochemical results show that both best materials from each phase are 
+able to deliver a discharge capacity of about 150 mAh/g without relying 
+on sacrificial sodium. This is as expected for the O3 materials, but is not 
+well recognized for P2 materials: the increased material’s stability per￾mits operation up to 4.3 V where O3 degrade and as a result a fully 
+reversible 145 mAh/g was achieved for the Li-doped P2 material here. 
+These results show that both P2 and O3 may well prove to be viable for 
+high-energy Na-ion batteries, but we consider the differences in air￾stability an important factor that may well ease the path to commer￾cialization for P2 materials. Now that optimal cathode materials are 
+identified for both O3 and P2 materials, future work should focus on 
+utilizing coatings and electrolyte formulations in order to maximize 
+long-term cycling and yield commercially viable materials.
+CRediT authorship contribution statement
+Marzieh Abdolhosseini: Writing – original draft, Investigation, 
+Formal analysis, Data curation. Leyth Saglio: Formal analysis, Data 
+curation. Shipeng Jia: Data curation, Conceptualization. Yixuan Li: 
+Formal analysis, Data curation. Valentin Saibi: Writing – review & 
+editing, Conceptualization. Violetta Arszelewska: Writing – review & 
+editing, Conceptualization. Pierre-Etienne Cabelguen: Writing – re￾view & editing, Conceptualization. Eric McCalla: Writing – review & 
+editing, Validation, Supervision, Investigation, Funding acquisition, 
+Formal analysis, Conceptualization.
+Declaration of competing interest
+The authors declare the following financial interests/personal re￾lationships which may be considered as potential competing interests: 
+Eric McCalla has patent #U.S. Provisional Patent Application No. 63/ 
+858,553 “DOPED O3 AND P2 CATHODE MATERIALS FOR SODIUM-ION 
+BATTERIES” pending to Umicore. If there are other authors, they declare 
+that they have no known competing financial interests or personal re￾lationships that could have appeared to influence the work reported in 
+this paper.
+Acknowledgments
+This work was funded by NSERC under the auspices of a discovery 
+grant and the Canadian Foundation for Innovation. MA acknowledges 
+received an FRQNT doctoral scholarship.
+Appendix A. Supplementary data
+Supporting information is available free of charge online. Image of 
+aged O3 samples, high-throughput CVs and voltage curves, figure of 
+battery metrics, and a table listing all precursors.
+A full dataset is also included as supporting information with lattice 
+parameters, crystallite sizes, phase composition, and electrochemical 
+metrics. Supplementary data to this article can be found online at htt 
+ps://doi.org/10.1016/j.cej.2025.171287.
+Data availability
+Data will be made available on request.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+9References
+[1] Z. Liu, X. Xu, S. Ji, L. Zeng, D. Zhang, J. Liu, Recent progress of P2-type layered 
+transition-metal oxide cathodes for sodium-ion batteries, Chem. Eur. J. 26 (35) 
+(2020) 7747–7766, https://doi.org/10.1002/chem.201905131.
+[2] X. Ma, C. Yang, Z. Xu, R. Li, L. Song, M. Zhang, M. Yang, Y. Jin, Structural and 
+electrochemical progress of O3-type layered oxide cathodes for Na-ion batteries, 
+Nanoscale 15 (36) (2023) 14737–14753, https://doi.org/10.1039/D3NR02373G.
+[3] K. Chayambuka, G. Mulder, D.L. Danilov, P.H.L. Notten, Sodium-ion battery 
+materials and electrochemical properties reviewed, Adv. Energy Mater. 8 (16) 
+(2018) 1800079, https://doi.org/10.1002/aenm.201800079.
+[4] A. Mehmood, G. Ali, B. Koyutürk, J. Pampel, K.Y. Chung, T.-P. Fellinger, 
+Nanoporous nitrogen doped carbons with enhanced capacity for sodium ion 
+battery anodes, Energy Storage Mater. 28 (2020) 101–111, https://doi.org/ 
+10.1016/j.ensm.2020.02.023.
+[5] B. Xie, B. Sun, T. Gao, Y. Ma, G. Yin, P. Zuo, Recent progress of Prussian blue 
+analogues as cathode materials for nonaqueous sodium-ion batteries, Coord. Chem. 
+Rev. 460 (2022) 214478, https://doi.org/10.1016/j.ccr.2022.214478.
+[6] W. Wang, Y. Gang, J. Peng, Z. Hu, Z. Yan, W. Lai, Y. Zhu, D. Appadoo, M. Ye, 
+Y. Cao, Q.-F. Gu, H.-K. Liu, S.-X. Dou, S.-L. Chou, Effect of eliminating water in 
+Prussian blue cathode for sodium-ion batteries, Adv. Funct. Mater. 32 (25) (2022) 
+2111727, https://doi.org/10.1002/adfm.202111727.
+[7] H. Zhang, Y. Gao, X.-H. Liu, Z. Yang, X.-X. He, L. Li, Y. Qiao, W.-H. Chen, R.- 
+H. Zeng, Y. Wang, S.-L. Chou, Organic cathode materials for sodium-ion batteries: 
+from fundamental research to potential commercial application, Adv. Funct. Mater. 
+32 (4) (2022) 2107718, https://doi.org/10.1002/adfm.202107718.
+[8] K. Kubota, N. Yabuuchi, H. Yoshida, M. Dahbi, S. Komaba, Layered oxides as 
+positive electrode materials for Na-ion batteries, MRS Bull. 39 (5) (2014) 416–422, 
+https://doi.org/10.1557/mrs.2014.85.
+[9] P.-F. Wang, Y. You, Y.-X. Yin, Y.-G. Guo, Layered oxide cathodes for sodium-ion 
+batteries: phase transition, air stability, and performance, Adv. Energy Mater. 8 (8) 
+(2018) 1701912, https://doi.org/10.1002/aenm.201701912.
+[10] C. Zhao, Q. Wang, Z. Yao, J. Wang, B. Sanchez-Lengeling, ´ F. Ding, X. Qi, Y. Lu, 
+X. Bai, B. Li, H. Li, A. Aspuru-Guzik, X. Huang, C. Delmas, M. Wagemaker, L. Chen, 
+Y.-S. Hu, Rational Design of layered oxide materials for sodium-ion batteries, 
+Science 370 (6517) (2020) 708–711, https://doi.org/10.1126/science.aay9972.
+[11] Y.-J. Guo, R.-X. Jin, M. Fan, W.-P. Wang, S. Xin, L.-J. Wan, Y.-G. Guo, Sodium 
+layered oxide cathodes: properties, practicality and prospects, Chem. Soc. Rev. 53 
+(2024) 7828–7874, https://doi.org/10.1039/D4CS00415A.
+[12] C. Delmas, C. Fouassier, P. Hagenmuller, Structural classification and properties of 
+the layered oxides, Physica B+C 99 (1–4) (1980) 81–85, https://doi.org/10.1016/ 
+0378-4363(80)90214-4.
+[13] X. Li, Y. Fan, B. Johannessen, X. Xu, K.W. See, W.K. Pang, O3-type cathodes for 
+sodium-ion batteries: recent advancements and future perspectives, Batteries 
+Supercaps 7 (5) (2024) e202300618, https://doi.org/10.1002/batt.202300618.
+[14] N.A. Katcho, J. Carrasco, D. Saurel, E. Gonzalo, M. Han, F. Aguesse, T. Rojo, 
+Origins of bistability and Na ion mobility difference in P2- and O3-Na2/3Fe2/ 
+3Mn1/3O2 cathode polymorphs, Adv. Energy Mater. 7 (1) (2017) 1601477, 
+https://doi.org/10.1002/aenm.201601477.
+[15] Y. Gan, Y. Li, H. Li, W. Qiu, J. Liu, Origin of multiple voltage plateaus in P2-type 
+sodium layered oxides, Mater. Horiz. 9 (5) (2022) 1460–1467, https://doi.org/ 
+10.1039/D1MH01991K.
+[16] S. Jia, S. Kumakura, E. McCalla, Unravelling air/moisture stability of cathode 
+materials in sodium ion batteries: characterization, rational design, and 
+perspectives, Energy Environ. Sci. (2024), https://doi.org/10.1039/D4EE00796D, 
+10.1039.D4EE00796D.
+[17] M. Abdolhosseini, S. Jia, M. Sieffert, M. Eisnor, S. Kumakura, E. McCalla, 
+Systematic exploration of the benefits of Ni substitution in Na–Fe–Mn–O cathodes, 
+Adv. Sustainable Syst. (2024) 2400296, https://doi.org/10.1002/ 
+adsu.202400296.
+[18] E. McCalla, Semiautomated experiments to accelerate the design of advanced 
+battery materials: combining speed, low cost, and adaptability, ACS Eng. Au 3 (6) 
+(2023) 391–402, https://doi.org/10.1021/acsengineeringau.3c00037.
+[19] E. McCalla, Braving the elements: learning from 60+ dopants in battery materials, 
+J. Phys. Chem. C 128 (40) (2024) 16831–16843, https://doi.org/10.1021/acs. 
+jpcc.4c04870.
+[20] T. Adhikari, A. Hebert, M. Adamiˇc, J. Yao, K. Potts, E. McCalla, Development of 
+high-throughput methods for sodium-ion battery cathodes, ACS Comb. Sci. 22 (6) 
+(2020) 311–318, https://doi.org/10.1021/acscombsci.9b00181.
+[21] E. McCalla, M. Parmaklis, S. Rehman, E. Anderson, S. Jia, A. Hebert, K. Potts, 
+A. Jonderian, T. Adhikari, M. Adamiˇc, Combinatorial methods in advanced battery 
+materials design, Can. J. Chem. 100 (2) (2022) 132–143, https://doi.org/10.1139/ 
+cjc-2021-0111.
+[22] K.P. Potts, E. Grignon, E. McCalla, Accelerated screening of high-energy lithium￾ion battery cathodes, ACS Appl. Energy Mater. 2 (12) (2019) 8388–8393, https:// 
+doi.org/10.1021/acsaem.9b01887.
+[23] M.D. Fleischauer, T.D. Hatchard, G.P. Rockwell, J.M. Topple, S. Trussler, S. 
+K. Jericho, M.H. Jericho, J.R. Dahn, Design and testing of a 64-channel 
+combinatorial electrochemical cell, J. Electrochem. Soc. 150 (11) (2003) A1465, 
+https://doi.org/10.1149/1.1613670.
+[24] J.M. Sieffert, C.J. Lang, S. Frazzini, N. Zeinali Galabi, S. Bazylevych, P. Lopez ´
+Sarmiento, M. Abdolhosseini, E. McCalla, Improving Li-ion anodes with systematic 
+elemental doping in titanium niobate, Chem. Mater. 36 (11) (2024) 5709–5719, 
+https://doi.org/10.1021/acs.chemmater.4c00773.
+[25] Y.-F. Liu, H.-X. Liu, Y.-F. Zhu, H.-R. Wang, J.-Y. Li, Y.-C. Li, H.-Y. Hu, Z.-G. Wu, X.- 
+D. Guo, Y. Xiao, Stabilizing layered oxide cathodes based on universal surface 
+residual alkali conversion chemistry for rechargeable secondary batteries, Adv. 
+Mater. 37 (9) (2025) 2417540, https://doi.org/10.1002/adma.202417540.
+[26] S¸ . Patat, A. S¸ ahin, Y. Tas¸, F. S¸ anlı, Y. Yılmaz, T. Oztürk, ¨ A novel air-stable O3-type 
+layered oxide cathode material with low Ni content for sodium-ion batteries, Int. J. 
+Energy Res. 46 (15) (2022) 22025–22037, https://doi.org/10.1002/er.8230.
+[27] J. Lamb, A. Manthiram, Surface-modified Na(Ni0.3Fe0.4Mn0.3)O2 cathodes with 
+enhanced cycle life and air stability for sodium-ion batteries, ACS Appl. Energy 
+Mater. 4 (10) (2021) 11735–11742, https://doi.org/10.1021/acsaem.1c02485.
+[28] L.-Y. Kong, J.-Y. Li, H.-X. Liu, Y.-F. Zhu, J. Wang, Y. Liu, X.-Y. Zhang, H.-Y. Hu, 
+H. Dong, Z.-C. Jian, C. Cheng, S. Chen, L. Zhang, J.-Z. Wang, S. Chou, Y. Xiao, 
+A universal interfacial reconstruction strategy based on converting residual alkali 
+for sodium layered oxide cathodes: marvelous air stability, reversible anion redox, 
+and practical full cell, J. Am. Chem. Soc. 146 (47) (2024) 32317–32332, https:// 
+doi.org/10.1021/jacs.4c04766.
+[29] P. Wang, Y. You, Y. Yin, Y. Wang, L. Wan, L. Gu, Y. Guo, Suppressing the P2–O2 
+phase transition of Na0. 67Mn0. 67Ni0. 33O2 by magnesium substitution for 
+improved sodium-ion batteries, Angew. Chem. 128 (26) (2016) 7571–7575.
+[30] Q. Yang, P.-F. Wang, J.-Z. Guo, Z.-M. Chen, W.-L. Pang, K.-C. Huang, Y.-G. Guo, X.- 
+L. Wu, J.-P. Zhang, Advanced P2-Na2/3Ni1/3Mn7/12Fe1/12O2 cathode material 
+with suppressed P2–O2 phase transition toward high-performance sodium-ion 
+battery, ACS Appl. Mater. Interfaces 10 (40) (2018) 34272–34282, https://doi.org/ 
+10.1021/acsami.8b12204.
+[31] Y. Mao, H. Gong, X. Wang, Y. Cao, S. Wang, K. Ma, X.G. Fuku, C. Zhou, J. Sun, 
+Stabilization of phase transition process and lattice oxygen of O3-layered oxide 
+cathode for sodium-ion battery via dual-doping strategy, Adv. Energy Mater. 15 
+(34) (2025) 2502592, https://doi.org/10.1002/aenm.202502592.
+M. Abdolhosseini et al. Chemical Engineering Journal 526 (2025) 171287
+10

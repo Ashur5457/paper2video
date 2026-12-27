@@ -1,0 +1,80 @@
+---
+name: paper2video
+description: Turn a paper, or part of one, into a short narrated explainer video in Traditional Chinese or English, with drawn animations, burned-in captions, and every number checked against the paper. Use for paper to video, explainer video of a paper or experiment, 論文解說影片, 把論文做成影片, 實驗步驟影片, or to redo the narration, captions or language of such a video. Not for slide decks (use academic-slide-style).
+---
+
+# paper2video
+
+論文變成有旁白、字幕和動畫的解說影片。一支影片是一個資料夾：文字、出處、配色都在 `video.json`，畫面在 `scenes.js`，其餘自動產生。
+
+`P2V` below means `python <this skill>/scripts/p2v.py`. Install once: `pip install -r requirements.txt`, then `playwright install chromium` unless a Chromium is already there. The voice model (about 4.3 GB), the speech recogniser (about 1 GB unpacked) and the font download on first use.
+
+## Settle first
+
+State these in one line each and go on with sensible defaults; ask only if a wrong guess would waste the whole video:
+
+- **Viewer and use.** Who watches, and what must they be able to do or say afterwards? This decides what is left out.
+- **Scope.** The whole paper, or only the part that concerns the viewer. Default: that part.
+- **Language.** `zh`, `en` or both. Pictures are shared, so a second language only adds words and one more recording.
+- **Length.** 3 to 5 minutes. Longer material becomes a second video.
+
+## Work order
+
+Each step uses the result of the one before. Do not record before the words are final, and do not draw in detail before the check passes.
+
+1. **Read.** `P2V new <job>`, then `P2V paper <job> P1 <file.pdf>` for every paper. Read the text in full. Look at the page images for figures and tables; text extraction loses them.
+2. **Write.** Fill `video.json`: scenes, lines, claims. Follow "Writing" below and `references/rigor.md`.
+3. **Draw.** Write one function per scene in `scenes.js`. Follow `references/picture.md`. Choose a palette that suits the subject.
+4. **Check.** `P2V check <job>`. Fix every FAIL. Judge every REVIEW line yourself against the paper.
+5. **Look.** `P2V stills <job>`, then open every contact sheet. The check finds collisions and missing sources, not a confusing drawing.
+6. **Record.** `P2V voice <job>`. It takes 4 to 6 times the length of the audio on a CPU. Fix every CHECK line as `references/voice.md` says.
+7. **Render.** `P2V stills` again, because the timings are now real, then `P2V render <job>`. Output: `out/<name>.<lang>.mp4` and `.srt`.
+8. **Hand over.** Say what was left out of the video that the viewer should still know, which numbers are derived, and that you cannot hear the voice yourself.
+
+A change of words means steps 2, 4, 6, 7. Only scenes whose words changed are recorded again.
+
+## video.json
+
+```json
+{
+  "name": "file-name", "langs": ["zh", "en"],
+  "palette": {"bg": "#dfe6ea", "accent": "#1b6b7a", "sampleA": "#e9a22d"},
+  "voice": {"en": "Ryan"},
+  "claims": {
+    "gel":  {"src": "P1", "quote": "heated at 65 ◦C for 2 days"},
+    "time": {"derived": "(400 - 25) / 2 = 187.5 min, about 3 h", "values": ["3"]},
+    "al":   {"note": "general knowledge: aluminium melts at 660 °C", "values": ["660"]}
+  },
+  "scenes": [{
+    "id": "gel", "step": true,
+    "title": {"zh": "先讓溶液變成凝膠", "en": "First, turn the solution into a gel"},
+    "allow": {"3": "why this number needs no source"},
+    "take": {"zh": 11},
+    "lines": [{"claims": ["gel"],
+      "zh": {"cap": "在 65 °C 放 2 天，就變成凝膠。", "say": "在六十五度放两天，就变成凝胶。"},
+      "en": {"cap": "After 2 days at 65 °C it is a gel.", "say": "After two days at sixty-five degrees it is a gel."}}]
+  }]
+}
+```
+
+`palette`, `voice`, `step` (numbers the scene), `allow` and `take` (another reading of the same words) are optional. `example/` is a complete small job.
+
+## Writing
+
+- **One line, one idea, one number to remember.** A line is one spoken sentence or two short ones, at most 45 Chinese characters or 25 words.
+- **Titles state the conclusion**, not the topic: "O3 needs oxygen", not "Sintering".
+- **Plain words.** On first use give the term and what it is: "煙囪，一塊有 64 個直洞的罩子". Cut what the viewer does not need.
+- **Spoken, not read.** Say it the way you would tell a colleague at the bench. No lists of more than three items in the narration; put them on screen.
+- **Order.** What is this about and why should I care, then the steps or the evidence, then what to do or remember.
+
+Ask of every scene, while writing and again before recording:
+
+1. **Will this viewer follow it?**
+2. **How does it connect to the scene before?** If one sentence cannot say so, move it, rewrite it or drop it.
+
+## Rules that do not bend
+
+- Every number a viewer hears or sees traces to a quote, a shown calculation, or an honest note that it is not from the paper. `allow` is for things like dates and list positions, never for a result.
+- A schematic says it is one. A value read off a plot is marked as approximate.
+- Say "the paper did not say" when it did not. Advice that is yours is labelled as a suggestion.
+- Unpublished data and other people's names stay out of any job that will be shared. The narration is made on the machine that runs the skill; no speech service receives the text.

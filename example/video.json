@@ -1,0 +1,53 @@
+{
+  "name": "sol-gel",
+  "langs": ["zh", "en"],
+  "palette": {"bg": "#dfe6ea", "accent": "#1b6b7a", "P2": "#e9a22d", "P2text": "#9a5c00", "O3": "#55b374", "O3text": "#1b7035", "gel": "#8a5220"},
+  "sources": {"P1": "Abdolhosseini et al., Chem. Eng. J. 526 (2025) 171287, CC BY 4.0"},
+  "claims": {
+    "gel": {"src": "P1", "quote": "heated at 65 ◦C for 2 days to produce homogeneous precursor gels"},
+    "burn": {"src": "P1", "quote": "calcinated at 400 ◦C for 2 h at a heating rate of 2 ◦C/min"},
+    "stack": {"src": "P1", "quote": "To prevent cross-contamination during the calcination step, an 8 × 8 aluminum smokestack was positioned over the samples", "values": ["64"]},
+    "p2": {"src": "P1", "quote": "sintering occurred at 850 ◦C for 12 h at a rate of 5 ◦C/min in a box furnace under air"},
+    "o3": {"src": "P1", "quote": "sintering at 800 ◦C for 3 h at a heating rate of 5 ◦C/min under an oxygen atmosphere"},
+    "keep": {"src": "P1", "quote": "Li-, Ca-, Cu-, Rb-, Pb-, and Ni-doped samples retained 100 % of the P2 phase, comparable to the pristine material, after 10 days"},
+    "al": {"src": "P1", "quote": "doped sample resulted in the lowest phase retention (50.3 %)", "values": ["50"]}
+  },
+  "scenes": [
+    {
+      "id": "gel", "step": true,
+      "title": {"zh": "先讓溶液變成凝膠", "en": "First, turn the solution into a gel"},
+      "lines": [
+        {"claims": ["gel"], "zh": {"cap": "混好的溶液在 65 °C 放 2 天，水慢慢跑掉，就變成凝膠。", "say": "混好的溶液，在六十五度放两天，水慢慢跑掉，就变成凝胶。"},
+         "en": {"cap": "The mixed solution sits at 65 °C for 2 days. The water leaves, and a gel remains.", "say": "The mixed solution sits at sixty-five degrees for two days. The water leaves, and a gel remains."}}
+      ]
+    },
+    {
+      "id": "burn", "step": true,
+      "title": {"zh": "預燒時，用煙囪隔開每個樣品", "en": "A smokestack keeps the samples apart"},
+      "lines": [
+        {"claims": ["burn"], "zh": {"cap": "接著用 400 °C 燒 2 小時，把硝酸鹽和檸檬酸分解掉。", "say": "接着用四百度烧两小时，把硝酸盐和柠檬酸分解掉。"},
+         "en": {"cap": "Next, 2 hours at 400 °C break down the nitrates and the citric acid.", "say": "Next, two hours at four hundred degrees break down the nitrates and the citric acid."}},
+        {"claims": ["stack"], "zh": {"cap": "這時要罩上煙囪，64 個樣品各占一格，才不會互相汙染。", "say": "这时要罩上烟囱，六十四个样品，各占一格，才不会互相污染。"},
+         "en": {"cap": "A smokestack goes on top. Each of the 64 samples gets its own cell, so they do not mix.", "say": "A smokestack goes on top. Each of the sixty-four samples gets its own cell, so they do not mix."}}
+      ]
+    },
+    {
+      "id": "sinter", "step": true,
+      "title": {"zh": "兩種結構要用不同的條件燒結", "en": "The two structures need different sintering"},
+      "lines": [
+        {"claims": ["p2"], "zh": {"cap": "P2 在空氣中燒，850 °C，12 小時。", "say": "P二在空气中烧，八百五十度，十二小时。"},
+         "en": {"cap": "P2 is sintered in air, at 850 °C for 12 hours.", "say": "P two is sintered in air, at eight hundred and fifty degrees for twelve hours."}},
+        {"claims": ["o3"], "zh": {"cap": "O3 要在氧氣中燒，800 °C，只要 3 小時。", "say": "O三要在氧气中烧，八百度，只要三小时。"},
+         "en": {"cap": "O3 needs oxygen, at 800 °C for only 3 hours.", "say": "O three needs oxygen, at eight hundred degrees for only three hours."}}
+      ]
+    },
+    {
+      "id": "air",
+      "title": {"zh": "摻雜元素決定 P2 耐不耐潮", "en": "The dopant decides how well P2 resists moisture"},
+      "lines": [
+        {"claims": ["keep", "al"], "zh": {"cap": "在潮濕環境放 10 天，加了鋰的 P2 保留 100%，加了鋁的只剩約 50%。", "say": "在潮湿环境放十天，加了锂的P二，保留百分之一百。加了铝的P二，只剩大约百分之五十。"},
+         "en": {"cap": "After 10 humid days, lithium-doped P2 keeps 100% of its phase. Aluminium-doped P2 keeps about 50%.", "say": "After ten humid days, lithium-doped P two keeps one hundred percent of its phase. Aluminium-doped P two keeps about fifty percent."}}
+      ]
+    }
+  ]
+}
