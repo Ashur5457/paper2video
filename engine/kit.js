@@ -22,6 +22,10 @@ const panel = (x = 110, y = 210, w = 1700, h = 680) => rc(x, y, w, h, C.panel);
 const mix = (a, b, k) => `color-mix(in srgb,${b} ${100 * cl(k)}%,${a})`;
 const img = (file, x, y, w, h, o = 1) => `<image href="${JOB}img/${file}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${o}" preserveAspectRatio="xMidYMid meet"/>`;
 
+// formula with the numbers lowered: chem('Na0.67MnO2'). Works inside tx() and mid().
+const chem = s => s.replace(/(\d+(?:\.\d+)?)/g, '<tspan dy=".22em" font-size="72%">$1</tspan><tspan dy="-.16em">\u200b</tspan>');
+const credit = (s, y = 925) => tx(110, y, s, 26, {c: C.muted, free: 1});
+
 // ---- lab objects
 const vial = (x, y, f, k = 1, level = .55) => g(1, rc(-38, -60, 76, 130, '#fff', {r: 14, s: C.ink, sw: 4}) + path(`M-34 ${66 - 120 * level}H34V56Q34 66 24 66H-24Q-34 66 -34 56Z`, {f}) + rc(-30, -84, 60, 26, C.ink, {r: 5}), `translate(${x} ${y}) scale(${k})`);
 const beaker = (x, y, f, level, name, sub) => path(`M${x - 62} ${y - 90}H${x + 62}V${y + 80}Q${x + 62} ${y + 95} ${x + 47} ${y + 95}H${x - 47}Q${x - 62} ${y + 95} ${x - 62} ${y + 80}Z`, {f: '#fff', s: C.ink, sw: 5}) + rc(x - 54, y + 86 - 150 * level, 108, 150 * level, f, {r: 6}) + mid(x, y + 150, name, 40, {w: 700, fit: 190}) + mid(x, y + 202, sub, 36, {c: C.muted});
@@ -77,6 +81,7 @@ let last = '';
 function draw(t) {
   T = t; DRAWN = new Set();
   const cue = CUES.scenes.filter(s => t >= s.start).at(-1), sc = byScene[cue.id], first = cue.id == CUES.scenes[0].id;
+  if (typeof VIEWS != 'undefined') FADE = first ? 1 : cl((t - cue.start) / .35);
   const n = V.scenes.filter(s => s.step).findIndex(s => s.id == cue.id) + 1;
   const head = (n ? rc(110, 82, 96, 74, C.ink) + mid(158, 136, n, 46, {w: 800, c: C.panel, free: 1}) : '') + tx(n ? 236 : 110, 140, sc.def.title[LANG], 62, {w: 800, fit: n ? 1570 : 1700});
   let s = rc(0, 0, 1920, 1080, C.bg) + g(first ? 1 : cl((t - cue.start) / .35), head + S[cue.id](clock(sc.lines)));
@@ -85,9 +90,13 @@ function draw(t) {
   return s + (i >= 0 ? caption(caps[i]) : '');
 }
 function render(t) {
+  const views = () => typeof VIEWS == 'undefined' ? [] : Object.values(VIEWS);  // space.js is loaded only for jobs with 3D
+  const before = views().some(w => w.seen);
+  views().forEach(w => w.seen = false);
   const s = draw(t), changed = s != last;
   if (changed) document.getElementById('s').innerHTML = last = s;
-  return changed;
+  views().forEach(w => w.gl.domElement.style.display = w.seen ? '' : 'none');
+  return changed || before || views().some(w => w.seen);
 }
 async function ready() {
   await Promise.all([400, 500, 600, 700, 800].map(w => document.fonts.load(`${w} 40px P2V`, '中A')));

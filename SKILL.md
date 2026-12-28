@@ -1,11 +1,11 @@
 ---
 name: paper2video
-description: Turn a paper, or part of one, into a short narrated explainer video in Traditional Chinese or English, with drawn animations, burned-in captions, and every number checked against the paper. Use for paper to video, explainer video of a paper or experiment, 論文解說影片, 把論文做成影片, 實驗步驟影片, or to redo the narration, captions or language of such a video. Not for slide decks (use academic-slide-style).
+description: Turn a paper, or part of one, into a short narrated explainer video in Traditional Chinese or English, with drawn, 3D (three.js) and physics (MuJoCo) animations, burned-in captions, and every number checked against the paper. Use for paper to video, explainer video of a paper or experiment, 論文解說影片, 把論文做成影片, 實驗步驟影片, or to redo the narration, captions or language of such a video. Not for slide decks (use academic-slide-style).
 ---
 
 # paper2video
 
-論文變成有旁白、字幕和動畫的解說影片。一支影片是一個資料夾：文字、出處、配色都在 `video.json`，畫面在 `scenes.js`，其餘自動產生。
+論文變成有旁白、字幕和動畫的解說影片。一支影片是一個資料夾：文字、出處、配色都在 `video.json`，畫面在 `scenes.js`，物理模擬在 `sim/`，其餘自動產生。
 
 `P2V` below means `python <this skill>/scripts/p2v.py`. Install once: `pip install -r requirements.txt`, then `playwright install chromium` unless a Chromium is already there. The voice model (about 4.3 GB), the speech recogniser (about 1 GB unpacked) and the font download on first use.
 
@@ -24,7 +24,7 @@ Each step uses the result of the one before. Do not record before the words are 
 
 1. **Read.** `P2V new <job>`, then `P2V paper <job> P1 <file.pdf>` for every paper. Read the text in full. Look at the page images for figures and tables; text extraction loses them.
 2. **Write.** Fill `video.json`: scenes, lines, claims. Follow "Writing" below and `references/rigor.md`.
-3. **Draw.** Write one function per scene in `scenes.js`. Follow `references/picture.md`. Choose a palette that suits the subject.
+3. **Draw.** Write one function per scene in `scenes.js`. Follow `references/picture.md`. Choose a palette that suits the subject. Where depth or real motion explains more than a flat drawing, use three.js or a MuJoCo simulation (see "3D and physics" there).
 4. **Check.** `P2V check <job>`. Fix every FAIL. Judge every REVIEW line yourself against the paper.
 5. **Look.** `P2V stills <job>`, then open every contact sheet. The check finds collisions and missing sources, not a confusing drawing.
 6. **Record.** `P2V voice <job>`. It takes 4 to 6 times the length of the audio on a CPU. Fix every CHECK line as `references/voice.md` says.
@@ -75,6 +75,6 @@ Ask of every scene, while writing and again before recording:
 ## Rules that do not bend
 
 - Every number a viewer hears or sees traces to a quote, a shown calculation, or an honest note that it is not from the paper. `allow` is for things like dates and list positions, never for a result.
-- A schematic says it is one. A value read off a plot is marked as approximate.
+- A schematic says it is one, and so does a simulation. A value read off a plot is marked as approximate.
 - Say "the paper did not say" when it did not. Advice that is yours is labelled as a suggestion.
 - Unpublished data and other people's names stay out of any job that will be shared. The narration is made on the machine that runs the skill; no speech service receives the text.

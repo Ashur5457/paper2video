@@ -3,15 +3,16 @@ import re, unicodedata
 import picture
 from job import say
 
-NUM = re.compile(r"(?<![A-Za-z\d.])\d+(?:\.\d+)?")
+NUM = re.compile(r"(?<![A-Za-z\d.])(\d+(?:\.\d+)?)(?:\s*(萬|億|million|billion))?")
+TIMES = {"": 1, "萬": 10**4, "億": 10**8, "million": 10**6, "billion": 10**9}
 POINTER = re.compile(r"(?:Figs?\.?|Tables?|Eqs?\.?|圖|(?<!代)表)\s*S?\d+|^\d+\. ")  # figure references and list numbers claim nothing
 ZH = {c: i for i, c in enumerate("零一二三四五六七八九")} | {"兩": 2, "两": 2, "〇": 0}
-ZH_UNIT = {"十": 10, "百": 100, "千": 1000, "萬": 10000, "万": 10000}
+ZH_UNIT = {"十": 10, "百": 100, "千": 1000}
 
 
 def numbers(s):
     s = re.sub(r"(?<=\d),(?=\d{3})", "", POINTER.sub("", s))
-    return {str(float(n)) for n in NUM.findall(s)}
+    return {str(float(n) * TIMES[u]) for n, u in NUM.findall(s)}
 
 
 def zh_numbers(s):
@@ -22,6 +23,8 @@ def zh_numbers(s):
         for c in whole:
             if c in ZH:
                 unit = ZH[c]
+            elif c in "萬万":  # multiplies everything before it
+                total, unit = (total + unit or 1) * 10000, 0
             else:
                 total += (unit or 1) * ZH_UNIT[c]
                 unit = 0
@@ -33,7 +36,7 @@ def zh_numbers(s):
 def squash(s):
     s = unicodedata.normalize("NFKC", s).replace("\u00ad", "").replace("◦", "°")
     s = re.sub(r"[‐‑‒–—−]", "-", s)
-    s = re.sub(r"[-\ufffe\u0002]\s*\n", "", s)
+    s = re.sub(r"[\ufffe\u0002]\s*|-\s*\n", "", s)
     return re.sub(r"[\s-]+", "", s).lower()
 
 

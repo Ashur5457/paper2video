@@ -1,8 +1,8 @@
 # paper2video
 
-An Agent Skill that turns a paper into a short narrated explainer video in Traditional Chinese or English. Pictures are drawn in code, the voice is made on your own machine, and every number is checked against the paper before the video is rendered.
+An Agent Skill that turns a paper into a short narrated explainer video in Traditional Chinese or English. Pictures are drawn in code, flat or in 3D, the voice is made on your own machine, and every number is checked against the paper before the video is rendered.
 
-把論文做成短的解說影片的 Agent Skill，支援繁體中文和英文。畫面用程式畫，配音在自己的機器上產生，影片輸出前會把每個數字跟論文原文核對。
+把論文做成短的解說影片的 Agent Skill，支援繁體中文和英文。畫面用程式畫，平面和 3D 都可以，配音在自己的機器上產生，影片輸出前會把每個數字跟論文原文核對。
 
 ![Example: the same four scenes in Chinese and English](assets/preview.jpg)
 
@@ -46,6 +46,7 @@ python scripts/p2v.py render my-video                 # out/*.mp4 and *.srt
 |---|---|
 | `video.json` | words, sources, colours. The only place to edit text. 文字、出處、配色，改稿只改這裡 |
 | `scenes.js` | one drawing function per scene, shared by both languages. 每段一個畫圖函式，中英文共用 |
+| `sim/*.py` | optional MuJoCo simulations, played back in 3D by three.js. 選用：MuJoCo 物理模擬，由 three.js 畫出來 |
 | `build/`, `out/` | generated. 自動產生 |
 
 For slide decks see [academic-slide-style](https://github.com/Ashur5457/academic-slide-style); its `video()` helper can place the finished mp4 on a slide. 簡報請用 academic-slide-style，做好的影片可以直接放進投影片。
@@ -56,6 +57,6 @@ Ideas, no code, from: [SunandBean/paper2video](https://github.com/SunandBean/pap
 
 The example uses the text of Abdolhosseini et al., *Chem. Eng. J.* 526 (2025) 171287, [doi:10.1016/j.cej.2025.171287](https://doi.org/10.1016/j.cej.2025.171287), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Downloaded at run time, under their own licences: [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) with SenseVoice, [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC).
+Downloaded at run time, under their own licences: [three.js](https://github.com/mrdoob/three.js) (MIT, only for videos with 3D), [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) with SenseVoice, [MuJoCo](https://github.com/google-deepmind/mujoco) (Apache 2.0, from `requirements.txt`), [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC).
 
 MIT, see [LICENSE](LICENSE).

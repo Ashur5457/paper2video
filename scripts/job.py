@@ -7,6 +7,7 @@ CACHE = Path(os.environ.get("P2V_CACHE", Path.home() / ".cache" / "paper2video")
 FONT_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf"
 ASR = "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17"
 ASR_URL = f"https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/{ASR}.tar.bz2"
+THREE_URL = "https://registry.npmjs.org/three/-/three-0.159.0.tgz"  # last release with a plain script build
 PALETTE = dict(bg="#e9edf0", panel="#ffffff", ink="#15191c", muted="#505a62", line="#aeb8c0", accent="#1f5f8b", warn="#c02a1d")
 
 
@@ -67,6 +68,14 @@ def font():
     return fetch(FONT_URL, CACHE / "NotoSansTC.ttf")
 
 
+def three():
+    js = CACHE / "three-0.159.0.min.js"
+    if not js.exists():
+        with tarfile.open(fetch(THREE_URL, CACHE / "three.tgz")) as t:
+            js.write_bytes(t.extractfile("package/build/three.min.js").read())
+    return js
+
+
 def asr_model():
     d = CACHE / ASR
     if not (d / "tokens.txt").exists():
@@ -88,7 +97,7 @@ def new_job(folder):
     if (d / "video.json").exists():
         raise SystemExit(f"{d} already holds a job")
     shutil.copytree(ROOT / "example", d, dirs_exist_ok=True, ignore=shutil.ignore_patterns("build", "out"))
-    print(f"{d}: copied the example; replace video.json, scenes.js and paper/")
+    print(f"{d}: copied the example; replace video.json, scenes.js, paper/ and sim/")
 
 
 def add_paper(folder, pid, pdf):

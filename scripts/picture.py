@@ -4,7 +4,8 @@ from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
 from PIL import Image, ImageDraw
-from job import ROOT, ffmpeg, font
+import physics
+from job import ROOT, ffmpeg, font, three
 
 FPS = 24
 
@@ -15,7 +16,11 @@ def player(job, lang):
     page = page.replace("@@FONT@@", font().as_uri())
     page = page.replace("/*@@DATA@@*/", "Object.assign(window," + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ");")
     page = page.replace("/*@@KIT@@*/", (ROOT / "engine" / "kit.js").read_text(encoding="utf-8"))
-    page = page.replace("/*@@SCENES@@*/", (job.dir / "scenes.js").read_text(encoding="utf-8"))
+    scenes = (job.dir / "scenes.js").read_text(encoding="utf-8")
+    page = page.replace("/*@@SCENES@@*/", scenes)
+    if "view(" in scenes:  # 3D only where a job uses it
+        files = [three(), ROOT / "engine" / "space.js", *physics.scripts(job)]
+        page = page.replace("<!--@@SPACE@@-->", "".join(f'<script src="{p.as_uri()}"></script>' for p in files))
     f = job.build / f"player.{lang}.html"
     f.write_text(page, encoding="utf-8")
     return f
@@ -27,7 +32,8 @@ def browser(html):
     errors = []
     with sync_playwright() as p:
         exe = "/opt/pw-browsers/chromium"
-        b = p.chromium.launch(executable_path=exe if os.path.exists(exe) else None)
+        b = p.chromium.launch(executable_path=exe if os.path.exists(exe) else None,
+                              args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--allow-file-access-from-files"])
         page = b.new_page(viewport=dict(width=1920, height=1080))
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(html.as_uri())

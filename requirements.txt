@@ -6,3 +6,4 @@ playwright
 imageio-ffmpeg
 sherpa-onnx
 qwen-tts
+mujoco

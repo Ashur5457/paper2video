@@ -1,7 +1,7 @@
 {
   "name": "sol-gel",
   "langs": ["zh", "en"],
-  "palette": {"bg": "#dfe6ea", "accent": "#1b6b7a", "P2": "#e9a22d", "P2text": "#9a5c00", "O3": "#55b374", "O3text": "#1b7035", "gel": "#8a5220"},
+  "palette": {"bg": "#dfe6ea", "accent": "#1b6b7a", "P2": "#e9a22d", "P2text": "#9a5c00", "O3": "#55b374", "O3text": "#1b7035", "gel": "#8a5220", "oxygen": "#d9483b", "sodium": "#6d55b8"},
   "sources": {"P1": "Abdolhosseini et al., Chem. Eng. J. 526 (2025) 171287, CC BY 4.0"},
   "claims": {
     "gel": {"src": "P1", "quote": "heated at 65 ◦C for 2 days to produce homogeneous precursor gels"},
