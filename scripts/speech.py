@@ -9,6 +9,7 @@ VOICE = {
     "en": dict(speaker="Aiden", language="English", instruct="Speak like a researcher explaining an experiment to a colleague: natural, clear, at a moderate pace, with normal pauses."),
 }
 MAX_DIFF = 0.12
+TAKES = (7, 11, 23)  # other readings of the same words, tried in this order
 _tts = _asr = None
 
 
@@ -33,10 +34,9 @@ def asr():
     return _asr
 
 
-def record(job, lang, sc):
+def record(job, lang, sc, take):
     v = {**VOICE[lang], **({"speaker": job.v["voice"][lang]} if lang in job.v.get("voice", {}) else {})}
     text = ("" if lang == "zh" else " ").join(say(ln, lang) for ln in sc["lines"])
-    take = sc.get("take", {}).get(lang, 7)
     key = hashlib.sha1(json.dumps([MODEL, v, text, take], ensure_ascii=False).encode()).hexdigest()[:10]
     f = job.build / "voice" / lang / f"{sc['id']}-{key}.wav"
     if not f.exists():
@@ -151,15 +151,29 @@ def split(a, sr, texts, lang):
     return list(zip(starts, ends)), 1 - difflib.SequenceMatcher(None, spelled(script), spelled(text), autojunk=False).ratio(), misheard(script, text, when, lang) if when else []
 
 
-def make(job, lang):
-    timed, clips, doubts, ok, sr = [], [], [], True, 24000
-    for sc in job.scenes:
-        f = record(job, lang, sc)
+def best(job, lang, sc):
+    """the reading that sounds most like the script; a `take` set by hand is kept as it is"""
+    fixed, tried = sc.get("take", {}).get(lang), []
+    for take in (fixed,) if fixed else TAKES:
+        f = record(job, lang, sc, take)
         a, sr = sf.read(f, dtype="float32")
         spans, diff, off = split(a, sr, [say(ln, lang) for ln in sc["lines"]], lang)
         good = diff <= MAX_DIFF and all(e - s > 0.3 for s, e in spans)
+        places = {x for _, x, _ in off}
+        stuck = any(places and places == p[-1] for p in tried)  # wrong at the same words again: a new reading will not help
+        tried.append((not good, len(off), len(tried), take, a, sr, spans, diff, off, places))
+        if stuck or (good and not off):
+            break
+    bad, _, _, take, a, sr, spans, diff, off, _ = min(tried, key=lambda t: t[:3])
+    print("CHECK" if bad else "ok   ", f"{lang} {sc['id']} {len(a) / sr:.1f}s diff {diff:.2f}, take {take} of {len(tried)} tried", flush=True)
+    return a, sr, spans, off, not bad
+
+
+def make(job, lang):
+    timed, clips, doubts, ok, sr = [], [], [], True, 24000
+    for sc in job.scenes:
+        a, sr, spans, off, good = best(job, lang, sc)
         ok &= good
-        print("ok   " if good else "CHECK", f"{lang} {sc['id']} {len(a) / sr:.1f}s diff {diff:.2f}", flush=True)
         i, j = max(0, int((spans[0][0] - 0.05) * sr)), min(len(a), int((spans[-1][1] + 0.15) * sr))
         a = a[i:j]
         a = a * 0.1 / np.sqrt((a[abs(a) > 0.01] ** 2).mean())
@@ -177,7 +191,7 @@ def make(job, lang):
         track[k:k + len(a)] = a
         for s, x, y in off:
             print(f"LISTEN {clock(t + s)} {sc['id']}: script {x} | heard {y}")
-        t += len(a) / sr + 0.8
+        t += len(a) / sr + 0.8 + sc.get("think", 0)
     sf.write(job.build / f"voice.{lang}.wav", track, sr)
     (job.build / f"cues.{lang}.json").write_text(json.dumps(cues, indent=1), encoding="utf-8")
     print(f"{lang}: {clock(cues['end'])}, {sum(map(len, doubts))} places to listen to")

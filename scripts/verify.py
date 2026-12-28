@@ -54,8 +54,11 @@ def run(job, lang):
     for a, b in runs(most[1:] < 12):
         if (b - a) / FPS > STILL and b < len(most) - 2:
             look.append(f"{clock(a / FPS)} the picture stands still for {(b - a) / FPS:.0f} s")
+    meant = {sc["id"]: sc.get("think", 0) for sc in job.scenes}
+    ends = [(ln["end"], meant[ln["scene"]]) for ln in job.cues(lang)["lines"]]
     for a, b in silences(sound, RATE, shortest=PAUSE):
-        if a > 1 and b < length - 2:
+        asked = max((s for t, s in ends if abs(t - a) < 1), default=0)  # quiet left on purpose after a question
+        if a > 1 and b < length - 2 and b - a > PAUSE + asked:
             look.append(f"{clock(a)} silence of {b - a:.1f} s")
     level, peak = loudness(mp4)
     if abs(level + 16) > 2 or peak > -0.3:

@@ -20,9 +20,10 @@ LISTEN 0:07 hook: script 剂离心 | heard 剂比芯
 
 That is the time in the video, the script and what was heard, each with one neighbour. Characters that sound the same (分注 as 分住) are already left out.
 
-1. A number, a negation, a term, or a word too many: set `"take": {"zh": 11}` on the scene and record again. Try two or three takes.
-2. Still wrong: change the wording. The voice stumbles over the same phrase each time.
-3. A rare name the recogniser may simply not know (铱钌 as 衣鸟): put the name on screen, leave it, and give its time when handing over.
+The tool has already tried other readings (takes 7, 11, 23) and kept the one with the fewest doubts. It stops early when two readings go wrong at the same words.
+
+1. A number, a negation, a term, or a word too many: change the wording. The voice stumbles over the same phrase each time.
+2. A rare name the recogniser may simply not know (铱钌 as 衣鸟): put the name on screen, leave it, and give its time when handing over.
 
 You cannot hear the result. Say so when handing over, and ask for the second at which something sounds off.
 

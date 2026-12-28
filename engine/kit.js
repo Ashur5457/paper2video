@@ -60,6 +60,7 @@ const bars = (x, y, w, rows, max, k, h = 46, gap = 32) => rows.map(([n, v, c, la
 const steps = (x, y, w, rows, show, o = {}) => rows.map((r, i) => g(show(i), rc(x, y + i * (o.pitch || 130), w, (o.pitch || 130) - 18, C.panel) + ci(x + 64, y + i * (o.pitch || 130) + ((o.pitch || 130) - 18) / 2, 34, C.accent) + mid(x + 64, y + i * (o.pitch || 130) + ((o.pitch || 130) - 18) / 2 + 15, i + 1, 42, {c: C.panel, w: 800, free: 1}) + tx(x + 130, y + i * (o.pitch || 130) + ((o.pitch || 130) - 18) / 2 + 16, r, 46, {w: 700, fit: w - 170}), `translate(${(1 - show(i)) * 40} 0)`)).join('');
 
 // ---- timeline
+const thinking = id => { const d = byScene[id].def.think || 0, l = byScene[id].lines.at(-1); return d ? cl((T - l.end) / d) : 0; };  // 0..1 through the quiet seconds after a question
 const byScene = Object.fromEntries(CUES.scenes.map(s => [s.id, {...s, def: V.scenes.find(d => d.id == s.id), lines: CUES.lines.filter(l => l.scene == s.id)}]));
 const caps = V.scenes.flatMap(s => s.lines.map(l => l[LANG].cap));
 function clock(lines) {

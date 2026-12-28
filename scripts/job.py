@@ -40,7 +40,7 @@ def lay_out(timed):
     for i, (sc, spans, length) in enumerate(timed):
         scenes.append(dict(id=sc["id"], start=round(t - 0.45 if i else 0, 3)))
         lines += [dict(scene=sc["id"], start=round(t + a, 3), end=round(t + b, 3)) for a, b in spans]
-        t += length + 0.8
+        t += length + 0.8 + sc.get("think", 0)
     return dict(lines=lines, scenes=scenes, end=round(t + 1.2, 2))
 
 

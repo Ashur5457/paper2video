@@ -26,8 +26,8 @@ Each step uses the result of the one before. Do not record before the words are 
 2. **Write.** Fill `video.json`: scenes, lines, claims. Follow "Writing" below and `references/rigor.md`.
 3. **Draw.** Write one function per scene in `scenes.js`. Follow `references/picture.md`. Choose a palette that suits the subject. Where depth or real motion explains more than a flat drawing, use three.js or a MuJoCo simulation (see "3D and physics" there).
 4. **Check.** `P2V check <job>`. Fix every FAIL. Judge every REVIEW line yourself against the paper.
-5. **Look.** `P2V stills <job>`, then open every contact sheet. The check finds collisions and missing sources, not a confusing drawing.
-6. **Record.** `P2V voice <job>`. It takes 4 to 6 times the length of the audio on a CPU. Fix every CHECK line and judge every LISTEN line as `references/voice.md` says.
+5. **Look.** `P2V stills <job>`, then open every contact sheet. The check finds collisions and missing sources, not a confusing drawing. Then show the sheets to a fresh viewer (see "A viewer who has not read the paper").
+6. **Record.** `P2V voice <job>`. It takes 4 to 6 times the length of the audio on a CPU, more when a scene has to be read again. It tries up to three readings of a scene with misheard words and keeps the best. Fix every CHECK line and judge every LISTEN line as `references/voice.md` says.
 7. **Render.** `P2V stills` again, because the timings are now real, then `P2V render <job>`. Output: `out/<name>.<lang>.mp4` and `.srt`. It ends with `P2V verify`, which looks for flashes, frozen pictures, long pauses and wrong loudness in the finished file. Fix every FAIL; look at every REVIEW time yourself.
 8. **Hand over.** Say what was left out of the video that the viewer should still know, which numbers are derived, and that you cannot hear the voice yourself. Give the times of the LISTEN lines you left in.
 
@@ -49,7 +49,7 @@ A change of words means steps 2, 4, 6, 7. Only scenes whose words changed are re
     "id": "gel", "step": true,
     "title": {"zh": "先讓溶液變成凝膠", "en": "First, turn the solution into a gel"},
     "allow": {"3": "why this number needs no source"},
-    "take": {"zh": 11},
+    "take": {"zh": 11}, "think": 4,
     "lines": [{"claims": ["gel"],
       "zh": {"cap": "在 65 °C 放 2 天，就變成凝膠。", "say": "在六十五度放两天，就变成凝胶。"},
       "en": {"cap": "After 2 days at 65 °C it is a gel.", "say": "After two days at sixty-five degrees it is a gel."}}]
@@ -57,7 +57,7 @@ A change of words means steps 2, 4, 6, 7. Only scenes whose words changed are re
 }
 ```
 
-`palette`, `voice`, `step` (numbers the scene), `allow` and `take` (another reading of the same words) are optional. `example/` is a complete small job.
+`palette`, `voice`, `step` (numbers the scene), `allow`, `take` (one fixed reading instead of the best of three) and `think` (quiet seconds after the scene's last line, for a question) are optional. `example/` is a complete small job.
 
 ## Writing
 
@@ -66,12 +66,23 @@ A change of words means steps 2, 4, 6, 7. Only scenes whose words changed are re
 - **Plain words.** On first use give the term and what it is: "煙囪，一塊有 64 個直洞的罩子". Cut what the viewer does not need.
 - **Spoken, not read.** Say it the way you would tell a colleague at the bench. No lists of more than three items in the narration; put them on screen.
 - **Order.** What is this about and why should I care, then the steps or the evidence, then what to do or remember.
+- **Ask, then answer.** Open with one question the viewer can guess at, put it on screen and give 3 to 4 seconds of `think`. Answer it in the middle or near the end and say that this is the answer. The question must have an answer in the paper and must not need knowledge the viewer lacks.
 - **Ending.** Up to three points worth learning, one line each. A point is something this viewer can use in other work, and rests on a scene they have just watched. Two strong ones beat three. If the paper does not draw the lesson itself, say on screen that it is the maker's view.
 
 Ask of every scene, while writing and again before recording:
 
 1. **Will this viewer follow it?**
 2. **How does it connect to the scene before?** If one sentence cannot say so, move it, rewrite it or drop it.
+
+## A viewer who has not read the paper
+
+If you can start a second agent and the user allows it, give it only the contact sheets: not the paper, not `video.json`, not your intentions. Ask it to:
+
+1. say in three sentences what the video is about, what was done and what came out;
+2. answer three or four questions you wrote beforehand, each on something the viewer must take away;
+3. name every word, picture or jump it could not follow.
+
+A wrong or empty answer is a fault of the video, not of the viewer. Fix the words or the drawing before recording. Without a second agent, say at hand-over that nobody else has watched it.
 
 ## Rules that do not bend
 
