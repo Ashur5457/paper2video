@@ -9,6 +9,7 @@ VOICE = {
     "en": dict(speaker="Aiden", language="English", instruct="Speak like a researcher explaining an experiment to a colleague: natural, clear, at a moderate pace, with normal pauses."),
 }
 MAX_DIFF = 0.12
+SLOWEST = {"zh": 0.4, "en": 0.12}  # seconds per letter: the voice now and then drags a whole scene at half speed, with every word right
 TAKES = (7, 11, 23)  # other readings of the same words, tried in this order
 _tts = _asr = None
 
@@ -158,14 +159,15 @@ def best(job, lang, sc):
         f = record(job, lang, sc, take)
         a, sr = sf.read(f, dtype="float32")
         spans, diff, off = split(a, sr, [say(ln, lang) for ln in sc["lines"]], lang)
-        good = diff <= MAX_DIFF and all(e - s > 0.3 for s, e in spans)
+        pace = len(a) / sr / len(letters("".join(say(ln, lang) for ln in sc["lines"])))
+        good = diff <= MAX_DIFF and pace <= SLOWEST[lang] and all(e - s > 0.3 for s, e in spans)
         places = {x for _, x, _ in off}
-        stuck = any(places and places == p[-1] for p in tried)  # wrong at the same words again: a new reading will not help
-        tried.append((not good, len(off), len(tried), take, a, sr, spans, diff, off, places))
+        stuck = any(places and places == p[-2] for p in tried)  # wrong at the same words again: a new reading will not help
+        tried.append((not good, len(off), len(tried), take, a, sr, spans, diff, off, places, pace))
         if stuck or (good and not off):
             break
-    bad, _, _, take, a, sr, spans, diff, off, _ = min(tried, key=lambda t: t[:3])
-    print("CHECK" if bad else "ok   ", f"{lang} {sc['id']} {len(a) / sr:.1f}s diff {diff:.2f}, take {take} of {len(tried)} tried", flush=True)
+    bad, _, _, take, a, sr, spans, diff, off, _, pace = min(tried, key=lambda t: t[:3])
+    print("CHECK" if bad else "ok   ", f"{lang} {sc['id']} {len(a) / sr:.1f}s diff {diff:.2f}, {pace:.2f} s a letter, take {take} of {len(tried)} tried", flush=True)
     return a, sr, spans, off, not bad
 
 

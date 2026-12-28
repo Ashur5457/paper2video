@@ -20,6 +20,8 @@ LISTEN 0:07 hook: script 剂离心 | heard 剂比芯
 
 That is the time in the video, the script and what was heard, each with one neighbour. Characters that sound the same (分注 as 分住) are already left out.
 
+A reading slower than 0.4 seconds a letter (0.12 in English) also counts as bad: the voice now and then drags a whole scene, with every word right, and the scene comes out twice as long.
+
 The tool has already tried other readings (takes 7, 11, 23) and kept the one with the fewest doubts. It stops early when two readings go wrong at the same words.
 
 1. A number, a negation, a term, or a word too many: change the wording. The voice stumbles over the same phrase each time.
