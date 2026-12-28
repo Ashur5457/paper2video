@@ -1,7 +1,7 @@
 """Narration: one take per scene, checked and timed by speech recognition."""
-import difflib, hashlib, json, re
+import difflib, functools, hashlib, json, os, re
 import numpy as np, soundfile as sf
-from job import asr_model, lay_out, say
+from job import asr_model, clock, lay_out, say
 
 MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 VOICE = {
@@ -15,7 +15,8 @@ _tts = _asr = None
 def tts():
     global _tts
     if _tts is None:
-        import os, torch
+        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # its big downloads break off behind some proxies; plain HTTP resumes
+        import torch
         from qwen_tts import Qwen3TTSModel
         gpu = torch.cuda.is_available()
         _tts = Qwen3TTSModel.from_pretrained(os.environ.get("P2V_TTS", MODEL), device_map="cuda" if gpu else "cpu",
@@ -55,20 +56,48 @@ EN = {w: i for i, w in enumerate("zero one two three four five six seven eight n
 EN |= {w: 20 + 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
 
 
-def spelled(s):
-    """English number words -> digits, because the recogniser writes either form"""
-    out, num = [], None
-    for w in re.findall(r"[a-z]+|\d+|[^\sa-z\d]+", s.lower().replace("-", " ").replace("percent", " ")):
+def words(s):
+    """English text -> [word, its place among the letters]; number words become digits, because the recogniser writes either form"""
+    out, num, place = [], None, 0
+    for w in re.findall(r"[a-z]+|\d+|[^\sa-z\d]+", s.lower().replace("-", " ")) + [""]:
+        here, place = place, place + len(letters(w))
+        if w == "percent" or (w == "and" and num and num[0] % 100 == 0):
+            continue
         if w in EN:
-            num = (num or 0) + EN[w]
-        elif w in ("hundred", "thousand") and num is not None:
-            num *= 100 if w == "hundred" else 1000
-        elif not (w == "and" and num is not None and num % 100 == 0):
-            if num is not None:
-                out.append(str(num))
-                num = None
-            out.append(w)
-    return letters("".join(out + ([str(num)] if num is not None else []))).replace("O", "0")
+            num = [num[0] + EN[w], num[1]] if num else [EN[w], here]
+        elif w in ("hundred", "thousand") and num:
+            num[0] *= 100 if w == "hundred" else 1000
+        else:
+            out += [[str(num[0]), num[1]]] if num else []
+            num = None
+            out += [[letters(w), here]] if letters(w) else []
+    return out
+
+
+def spelled(s):
+    return "".join(w for w, _ in words(s)).replace("O", "0")
+
+
+@functools.cache
+def readings(c):
+    """every way to say one character, without the tone; a letter or digit reads as itself"""
+    from pypinyin import Style, pinyin
+    return frozenset(pinyin(c, style=Style.NORMAL, heteronym=True, errors=lambda x: [x])[0])
+
+
+def misheard(script, heard, when, lang):
+    """places where the recording does not sound like the script: [second in the take, script, heard]"""
+    a, b = [words(s) if lang == "en" else [[c, i] for i, c in enumerate(letters(s))] for s in (script, heard)]
+    sound = lambda w: w if lang == "en" else min(readings(w))
+    flat = lambda t: "".join(w for w, _ in t).replace("O", "0")
+    alike = lambda x, y: flat(x) == flat(y) or (
+        lang == "zh" and len(x) == len(y) and all(readings(p[0]) & readings(q[0]) for p, q in zip(x, y)))
+    show = lambda t, i, j: (" " if lang == "en" else "").join(w for w, _ in t[max(0, i - 1):j + 1])  # with one neighbour, to find it
+    out = []
+    for op, i, j, k, n in difflib.SequenceMatcher(None, [sound(w) for w, _ in a], [sound(w) for w, _ in b], autojunk=False).get_opcodes():
+        if op != "equal" and not alike(a[i:j], b[k:n]):
+            out.append((when[min(b[min(k, len(b) - 1)][1], len(when) - 1)], show(a, i, j), show(b, k, n)))
+    return out
 
 
 def silences(a, sr, floor=0.012, shortest=0.12):
@@ -97,8 +126,8 @@ def listen(a, sr):
     return s.result.text, heard, when
 
 
-def split(a, sr, texts):
-    """(start, end) of every line inside one take, plus what was heard and how far it is from the script"""
+def split(a, sr, texts, lang):
+    """(start, end) of every line inside one take, how far the whole take is from the script, and where"""
     text, heard, when = listen(a, sr)
     ref, first = "", []
     for x in texts:
@@ -118,20 +147,19 @@ def split(a, sr, texts):
         ends.append(g[0])
         starts.append(g[1])
     ends.append(tail)
-    a, b = spelled(" ".join(texts)), spelled(text)
-    return list(zip(starts, ends)), text, 1 - difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
-
+    script = " ".join(texts)
+    return list(zip(starts, ends)), 1 - difflib.SequenceMatcher(None, spelled(script), spelled(text), autojunk=False).ratio(), misheard(script, text, when, lang) if when else []
 
 
 def make(job, lang):
-    timed, clips, ok, sr = [], [], True, 24000
+    timed, clips, doubts, ok, sr = [], [], [], True, 24000
     for sc in job.scenes:
         f = record(job, lang, sc)
         a, sr = sf.read(f, dtype="float32")
-        spans, text, diff = split(a, sr, [say(ln, lang) for ln in sc["lines"]])
+        spans, diff, off = split(a, sr, [say(ln, lang) for ln in sc["lines"]], lang)
         good = diff <= MAX_DIFF and all(e - s > 0.3 for s, e in spans)
         ok &= good
-        print("ok   " if good else "CHECK", f"{lang} {sc['id']} {len(a) / sr:.1f}s diff {diff:.2f}", "" if diff < 0.005 else text)
+        print("ok   " if good else "CHECK", f"{lang} {sc['id']} {len(a) / sr:.1f}s diff {diff:.2f}", flush=True)
         i, j = max(0, int((spans[0][0] - 0.05) * sr)), min(len(a), int((spans[-1][1] + 0.15) * sr))
         a = a[i:j]
         a = a * 0.1 / np.sqrt((a[abs(a) > 0.01] ** 2).mean())
@@ -139,15 +167,18 @@ def make(job, lang):
         a[:len(fade)] *= fade
         a[-len(fade):] *= fade[::-1]
         clips.append(a)
+        doubts.append([(s - i / sr, x, y) for s, x, y in off])
         timed.append((sc, [(s - i / sr, e - i / sr) for s, e in spans], len(a) / sr))
     cues = lay_out(timed)
     track = np.zeros(int(cues["end"] * sr) + 1, dtype="float32")
     t = 0.5
-    for a in clips:
+    for a, sc, off in zip(clips, job.scenes, doubts):
         k = int(t * sr)
         track[k:k + len(a)] = a
+        for s, x, y in off:
+            print(f"LISTEN {clock(t + s)} {sc['id']}: script {x} | heard {y}")
         t += len(a) / sr + 0.8
     sf.write(job.build / f"voice.{lang}.wav", track, sr)
     (job.build / f"cues.{lang}.json").write_text(json.dumps(cues, indent=1), encoding="utf-8")
-    print(f"{lang}: {cues['end']:.0f} s")
+    print(f"{lang}: {clock(cues['end'])}, {sum(map(len, doubts))} places to listen to")
     return ok

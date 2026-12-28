@@ -10,7 +10,7 @@
 
 `values` on a quote adds a number the quote does not print, such as 64 for "8 × 8" or 50 for 50.3. It is also listed as REVIEW.
 
-Quote only as much as proves the point, and copy it from the text file, not from memory. Line breaks, hyphenation and spaces do not matter. If a value only exists in a figure, use `note`: "read from Fig. 2c, about 75%", and write 約 or "about" in the caption.
+Quote only as much as proves the point, and copy it from the text file, not from memory. Line breaks, hyphenation and spaces do not matter. A `.docx` has no fixed pages, so its page numbers are approximate; its pictures are in `paper/pages/` (`.emf` ones need converting before you can open them). If a value only exists in a figure, use `note`: "read from Fig. 2c, about 75%", and write 約 or "about" in the caption.
 
 ## What the check looks at
 
@@ -19,7 +19,8 @@ Quote only as much as proves the point, and copy it from the text file, not from
 - Digits stuck to letters are names, not numbers: P2, O3, H2O. Figure and table numbers and leading list numbers ("Fig. 2c", "圖 3", "1. ") are skipped too.
 - Lines without any claim are listed in one REVIEW line. That is fine for an introduction or your own advice; a line that states a fact needs a quote, also when it has no number.
 - In Chinese, whether the narration says the numbers the caption shows.
-- Text that collides, leaves the frame or is too small, and palette contrast.
+- Text that collides, leaves the frame, runs past the card it stands on or is too small, and palette contrast.
+- The length: more than about 5 minutes is a REVIEW line.
 
 It cannot see a wrong claim made without a number, or a true number attached to the wrong thing. So read each caption next to its quote and ask:
 

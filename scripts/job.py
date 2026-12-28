@@ -30,6 +30,10 @@ def say(line, lang):
     return line[lang].get("say") or line[lang]["cap"]
 
 
+def clock(t):
+    return f"{int(t) // 60}:{int(t) % 60:02d}"
+
+
 def lay_out(timed):
     """timed: [(scene, [(start, end) per line], length)] -> cues with absolute times"""
     t, lines, scenes = 0.5, [], []
@@ -100,11 +104,14 @@ def new_job(folder):
     print(f"{d}: copied the example; replace video.json, scenes.js, paper/ and sim/")
 
 
-def add_paper(folder, pid, pdf):
-    import pypdfium2
+def add_paper(folder, pid, file):
     d = Path(folder) / "paper"
     d.mkdir(parents=True, exist_ok=True)
-    doc = pypdfium2.PdfDocument(pdf)
+    if Path(file).suffix.lower() == ".docx":
+        import word
+        return word.add(d, pid, file)
+    import pypdfium2
+    doc = pypdfium2.PdfDocument(file)
     (d / f"{pid}.txt").write_text("\f".join(p.get_textpage().get_text_range() for p in doc), encoding="utf-8")
     pages = d / "pages"
     pages.mkdir(exist_ok=True)

@@ -33,11 +33,12 @@ Commands the skill uses / 它使用的指令：
 
 ```bash
 python scripts/p2v.py new    my-video                 # start from the example
-python scripts/p2v.py paper  my-video P1 paper.pdf    # text and page images
+python scripts/p2v.py paper  my-video P1 paper.pdf    # text and page images, also from .docx
 python scripts/p2v.py check  my-video                 # sources, numbers, layout
 python scripts/p2v.py stills my-video                 # contact sheets
 python scripts/p2v.py voice  my-video                 # narration and timing
 python scripts/p2v.py render my-video                 # out/*.mp4 and *.srt
+python scripts/p2v.py verify my-video                 # flashes, pauses, loudness; render runs it too
 ```
 
 ## How it fits together / 架構

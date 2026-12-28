@@ -1,8 +1,9 @@
 """Mechanical checks. FAIL stops the render; REVIEW lists what a person or a second agent must judge."""
 import re, unicodedata
 import picture
-from job import say
+from job import clock, say
 
+LONGEST = 5 * 60 + 20
 NUM = re.compile(r"(?<![A-Za-z\d.])(\d+(?:\.\d+)?)(?:\s*(萬|億|million|billion))?")
 TIMES = {"": 1, "萬": 10**4, "億": 10**8, "million": 10**6, "billion": 10**9}
 POINTER = re.compile(r"(?:Figs?\.?|Tables?|Eqs?\.?|圖|(?<!代)表)\s*S?\d+|^\d+\. ")  # figure references and list numbers claim nothing
@@ -116,10 +117,13 @@ def run(job, lang):
     bare = [f"{sc['id']} line {n}" for sc in job.scenes for n, ln in enumerate(sc["lines"], 1) if not ln.get("claims")]
     if bare:
         look.append("lines without a source, fine only if they state no fact: " + ", ".join(bare))
+    length = job.cues(lang)["end"]
+    if length > LONGEST:
+        look.append(f"{clock(length)} long, meant to stay near 5:00: cut what this viewer needs least, or make a second video")
     bad += check_colours(job) + check_words(job, lang, drawn) + layout
     for s in look:
         print("REVIEW", s)
     for s in bad:
         print("FAIL  ", s)
-    print(f"{lang}: {len(bad)} fail, {len(look)} to review, {len(job.claims)} claims")
+    print(f"{lang}: {len(bad)} fail, {len(look)} to review, {len(job.claims)} claims, {clock(length)} long")
     return not bad

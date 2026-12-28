@@ -12,16 +12,22 @@ Voices: `zh` Serena, `en` Aiden (Qwen3-TTS, Apache 2.0). Change one with `"voice
 
 ## Reading the result
 
-`voice` prints one row per scene with `diff`, the share of the script the recogniser did not hear. `CHECK` means more than 12%, or a line whose timing could not be found.
+`voice` prints one row per scene with `diff`, the share of the script the recogniser did not hear. `CHECK` means more than 12%, or a line whose timing could not be found. A scene can be `ok` and still have one wrong word, so read the rows after it:
 
-1. Read what was heard. Homophones (分注 as 分住) are the recogniser's problem; leave them.
-2. A number, a negation or a term that is really wrong or slurred: set `"take": {"zh": 11}` and record again. Try two or three takes.
-3. Still wrong: change the wording. The voice stumbles over the same phrase each time.
+```
+LISTEN 0:07 hook: script 剂离心 | heard 剂比芯
+```
+
+That is the time in the video, the script and what was heard, each with one neighbour. Characters that sound the same (分注 as 分住) are already left out.
+
+1. A number, a negation, a term, or a word too many: set `"take": {"zh": 11}` on the scene and record again. Try two or three takes.
+2. Still wrong: change the wording. The voice stumbles over the same phrase each time.
+3. A rare name the recogniser may simply not know (铱钌 as 衣鸟): put the name on screen, leave it, and give its time when handing over.
 
 You cannot hear the result. Say so when handing over, and ask for the second at which something sounds off.
 
 ## Practical
 
-- Set `P2V_TTS` to a local model folder to skip the download, `P2V_CACHE` to move the cache.
+- Set `P2V_TTS` to a local model folder to skip the download, `P2V_CACHE` to move the cache. If the model download breaks off, run it again; it continues. `HF_HUB_OFFLINE=1` makes the voice fail to load: use `P2V_TTS` instead.
 - One process needs about 6 GB of memory. Do not start several `voice` runs at once on a small machine.
 - Finished scenes are kept in `build/voice/`, named after their words, so an interrupted run continues.

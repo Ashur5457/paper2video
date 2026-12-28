@@ -16,20 +16,20 @@ State these in one line each and go on with sensible defaults; ask only if a wro
 - **Viewer and use.** Who watches, and what must they be able to do or say afterwards? This decides what is left out.
 - **Scope.** The whole paper, or only the part that concerns the viewer. Default: that part.
 - **Language.** `zh`, `en` or both. Pictures are shared, so a second language only adds words and one more recording.
-- **Length.** 3 to 5 minutes. Longer material becomes a second video.
+- **Length.** 3 to 5 minutes, about 5 at the most. Spend extra time on what the viewer would otherwise miss: how it works, what it was compared with, where it fails. Longer material becomes a second video.
 
 ## Work order
 
 Each step uses the result of the one before. Do not record before the words are final, and do not draw in detail before the check passes.
 
-1. **Read.** `P2V new <job>`, then `P2V paper <job> P1 <file.pdf>` for every paper. Read the text in full. Look at the page images for figures and tables; text extraction loses them.
+1. **Read.** `P2V new <job>`, then `P2V paper <job> P1 <file>` for every paper and its supporting information (`.pdf` or `.docx`). Read the text in full. Look at the page images for figures and tables; text extraction loses them.
 2. **Write.** Fill `video.json`: scenes, lines, claims. Follow "Writing" below and `references/rigor.md`.
 3. **Draw.** Write one function per scene in `scenes.js`. Follow `references/picture.md`. Choose a palette that suits the subject. Where depth or real motion explains more than a flat drawing, use three.js or a MuJoCo simulation (see "3D and physics" there).
 4. **Check.** `P2V check <job>`. Fix every FAIL. Judge every REVIEW line yourself against the paper.
 5. **Look.** `P2V stills <job>`, then open every contact sheet. The check finds collisions and missing sources, not a confusing drawing.
-6. **Record.** `P2V voice <job>`. It takes 4 to 6 times the length of the audio on a CPU. Fix every CHECK line as `references/voice.md` says.
-7. **Render.** `P2V stills` again, because the timings are now real, then `P2V render <job>`. Output: `out/<name>.<lang>.mp4` and `.srt`.
-8. **Hand over.** Say what was left out of the video that the viewer should still know, which numbers are derived, and that you cannot hear the voice yourself.
+6. **Record.** `P2V voice <job>`. It takes 4 to 6 times the length of the audio on a CPU. Fix every CHECK line and judge every LISTEN line as `references/voice.md` says.
+7. **Render.** `P2V stills` again, because the timings are now real, then `P2V render <job>`. Output: `out/<name>.<lang>.mp4` and `.srt`. It ends with `P2V verify`, which looks for flashes, frozen pictures, long pauses and wrong loudness in the finished file. Fix every FAIL; look at every REVIEW time yourself.
+8. **Hand over.** Say what was left out of the video that the viewer should still know, which numbers are derived, and that you cannot hear the voice yourself. Give the times of the LISTEN lines you left in.
 
 A change of words means steps 2, 4, 6, 7. Only scenes whose words changed are recorded again.
 
@@ -66,6 +66,7 @@ A change of words means steps 2, 4, 6, 7. Only scenes whose words changed are re
 - **Plain words.** On first use give the term and what it is: "煙囪，一塊有 64 個直洞的罩子". Cut what the viewer does not need.
 - **Spoken, not read.** Say it the way you would tell a colleague at the bench. No lists of more than three items in the narration; put them on screen.
 - **Order.** What is this about and why should I care, then the steps or the evidence, then what to do or remember.
+- **Ending.** Up to three points worth learning, one line each. A point is something this viewer can use in other work, and rests on a scene they have just watched. Two strong ones beat three. If the paper does not draw the lesson itself, say on screen that it is the maker's view.
 
 Ask of every scene, while writing and again before recording:
 

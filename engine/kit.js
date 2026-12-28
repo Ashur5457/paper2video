@@ -107,12 +107,17 @@ async function ready() {
 function audit(t) {
   render(t);
   const seen = e => { let o = 1; for (; e.tagName != 'svg'; e = e.parentNode) o *= +(e.getAttribute('opacity') ?? 1); return o; };
-  const box = [...document.querySelectorAll('text')].filter(e => seen(e) > .4 && e.textContent.trim()).map(e => { const r = e.getBoundingClientRect(), h = r.height; return {s: e.textContent, l: r.left, r: r.right, t: r.top + h * .25, b: r.bottom - h * .22, z: +e.getAttribute('font-size')}; });
+  const all = [...document.querySelectorAll('rect,text')];
+  const cards = all.map((e, z) => ({e, z})).filter(({e}) => e.tagName == 'rect' && seen(e) > .4).map(({e, z}) => ({z, r: e.getBoundingClientRect()})).filter(({r}) => r.width > 90 && r.height > 50 && r.width < 1900);
+  const box = all.filter(e => e.tagName == 'text' && seen(e) > .4 && e.textContent.trim()).map(e => { const r = e.getBoundingClientRect(), h = r.height; return {n: all.indexOf(e), s: e.textContent, l: r.left, r: r.right, t: r.top + h * .25, b: r.bottom - h * .22, z: +e.getAttribute('font-size')}; });
   const bad = [];
   box.forEach((a, i) => {
     if (a.l < 20 || a.r > 1900 || a.t < 0 || a.b > 1080) bad.push(`"${a.s}" leaves the frame`);
     if (a.z < 26) bad.push(`"${a.s}" is too small (${a.z.toFixed(0)} px, needs 26)`);
     if (a.b > 945 && a.t < 945) bad.push(`"${a.s}" touches the caption bar`);
+    const x = (a.l + a.r) / 2, y = (a.t + a.b) / 2;
+    const on = cards.filter(({z, r}) => z < a.n && x > r.left && x < r.right && y > r.top && y < r.bottom).at(-1)?.r;  // the card drawn last under the middle of the text
+    if (on && (a.l < on.left - 3 || a.r > on.right + 3 || a.t < on.top - 3 || a.b > on.bottom + 3)) bad.push(`"${a.s}" runs past the card it stands on`);
     box.slice(i + 1).forEach(b => { const w = Math.min(a.r, b.r) - Math.max(a.l, b.l), h = Math.min(a.b, b.b) - Math.max(a.t, b.t); if (w > 3 && h > 3) bad.push(`"${a.s}" overlaps "${b.s}"`); });
   });
   return [CUES.scenes.filter(s => t >= s.start).at(-1).id, [...DRAWN], bad];
